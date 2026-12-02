@@ -9,7 +9,7 @@
  *    info (or delete it) before you rely on this site to sell. Do NOT ship fake
  *    testimonials, ratings, or stats as real.
  *  - Image paths point to /public. To swap a photo, drop your real file into
- *    /public/images (or /public/placeholders) and change the `src` here.
+ *    /public/images (or /public/assets) and change the `src` here.
  *    Keep the `alt` text accurate to what the real photo shows.
  *  - Icons are picked by name from components/Icon.tsx.
  *  - COMPLIANCE: Mobile Home Setup Pros (MHSP) is the marketing, quoting, and
@@ -39,17 +39,18 @@ export const business = {
   // No published phone number until a phone system is chosen. Contact is email-only.
   email: "alex@mobilehomesetuppros.com",
   // Street address is optional for a service-area business. Leave blank to hide it.
+  // No published street address yet — leave these blank so nothing dummy renders.
   address: {
-    street: "", // PLACEHOLDER
-    city: "Anytown", // PLACEHOLDER
-    region: "ST", // PLACEHOLDER — 2-letter state
-    postalCode: "00000", // PLACEHOLDER
+    street: "",
+    city: "",
+    region: "",
+    postalCode: "",
     country: "US",
   },
-  hours: "Mon–Fri 7am–6pm · Sat by appointment", // PLACEHOLDER
+  // No published hours yet. Leave blank to hide the hours line.
+  hours: "",
   // MHSP does not hold an installer license. See `fulfillment` below.
   roleLine: "Marketing, quoting & project coordination",
-  foundedYear: 2025, // PLACEHOLDER
   // Brand logo. The header uses a tighter crop (no tagline lines); the full lockup is used in the footer.
   logo: {
     src: "/brand/mhs-pros-logo-header.webp",
@@ -69,9 +70,9 @@ export const business = {
 // Fulfillment partner — the licensed setup contractor (not named on the site)
 // ---------------------------------------------------------------------------
 export const fulfillment = {
-  // PLACEHOLDER — legal review: many states require ads for installation work to name the
-  // licensed contractor and show its license number. Confirm with counsel and fill in if required.
-  licenseLine: "Contractor license and insurance details are available on request.",
+  // No license number is published yet. Leave blank so the footer does not show a stand-in line.
+  // When counsel confirms a required license disclosure, put that exact line here.
+  licenseLine: "",
 };
 
 /** Plain-English disclosure. Shown in the footer. */
@@ -124,9 +125,6 @@ export const hero = {
     height: 1086,
   } satisfies ImageRef,
   trust: {
-    rating: 4.9, // PLACEHOLDER
-    ratingCount: "120+", // PLACEHOLDER
-    ratingSource: "Google reviews", // PLACEHOLDER
     licensedLabel: "Licensed partner installs",
     licensedSub: "By our licensed fulfillment partner", // PLACEHOLDER — legal: may need partner name + license #
     yearsLabel: "40 yrs combined experience", // PLACEHOLDER — confirm attribution
@@ -141,14 +139,18 @@ export const hero = {
 // ---------------------------------------------------------------------------
 export const logoBar = {
   heading: "Trusted by dealers and developers",
+  // Official marks, rasterized without redrawing. Shark Management's site has no partner-logo row.
+  // Clayton — https://www.claytonhomes.com/images/clayton-logo.svg (blue #0071C8 from that file)
+  // Champion — header logo from championhomes.com, on navy #03426D from their champion-homes-logo.jpg
+  // Cavco — https://www.cavcohomes.com/binaries/content/gallery/cavco/logos/cavco_logo.svg
+  // FEMA — https://commons.wikimedia.org/wiki/File:FEMA_logo.svg
+  // LotLine — https://lotlinehomes.com/assets/lotline-logo-DWYRv3fW.png (transparent margin cropped)
   logos: [
-    // PLACEHOLDER — every logo below is fake. Only show real partners who said yes.
-    { src: "/placeholders/logo-partner-dealer-1.svg", alt: "Partner dealer logo placeholder 1", width: 160, height: 48 },
-    { src: "/placeholders/logo-partner-dealer-2.svg", alt: "Partner dealer logo placeholder 2", width: 160, height: 48 },
-    { src: "/placeholders/logo-partner-developer-3.svg", alt: "Land developer logo placeholder 3", width: 160, height: 48 },
-    { src: "/placeholders/logo-partner-community-4.svg", alt: "Community operator logo placeholder 4", width: 160, height: 48 },
-    { src: "/placeholders/logo-partner-investor-5.svg", alt: "Investor group logo placeholder 5", width: 160, height: 48 },
-    { src: "/placeholders/logo-partner-manufacturer-6.svg", alt: "Manufacturer logo placeholder 6", width: 160, height: 48 },
+    { src: "/assets/clayton-homes.png", alt: "Clayton Homes logo", width: 1600, height: 588 },
+    { src: "/assets/champion-homes.png", alt: "Champion Homes logo", width: 1394, height: 339 },
+    { src: "/assets/cavco.png", alt: "Cavco logo", width: 1600, height: 827 },
+    { src: "/assets/fema.png", alt: "FEMA logo", width: 1800, height: 638 },
+    { src: "/assets/lotline-homes.png", alt: "LotLine Homes logo", width: 267, height: 95 },
   ] satisfies ImageRef[],
 };
 
@@ -158,8 +160,6 @@ export const logoBar = {
 export const stats = [
   { value: "40+", label: "Years combined experience" },
   { value: "1,500+", label: "Homes set" }, // PLACEHOLDER
-  { value: "6", label: "States served" }, // PLACEHOLDER
-  { value: "98%", label: "On-time setups" }, // PLACEHOLDER
 ];
 
 // ---------------------------------------------------------------------------
@@ -191,16 +191,19 @@ export type Testimonial = {
   quote: string;
   name: string;
   role: string;
-  location: string;
-  rating: number;
+  location?: string;
+  /** Only set when the star count came with the review. Do not invent one. */
+  rating?: number;
   photo?: ImageRef;
 };
 
-// PLACEHOLDER — ALL testimonials below are invented examples. Replace with real
-// customer quotes (with their permission) before launch.
+// Verbatim Google reviews of the licensed installation partner, Shark Management Group LLC
+// (730 Main St #275, North Myrtle Beach, SC 29582). Do not paraphrase.
 export const testimonialsSection = {
-  featuredEyebrow: "What customers say",
-  featuredHeading: "Dealers, developers, and homeowners call us back.",
+  featuredEyebrow: "Verified Google reviews",
+  featuredHeading: "Reviews of our licensed installation partner.",
+  featuredIntro:
+    "These are verified Google reviews of Shark Management Group LLC, the licensed setup contractor that performs the installation.",
   wallEyebrow: "More reviews",
   wallHeading: "Job after job, the same story.",
 };
@@ -208,44 +211,24 @@ export const testimonialsSection = {
 export const testimonialsFeatured: Testimonial[] = [
   {
     quote:
-      "We had three homes land the same week and they set all three without a hiccup. Every one passed inspection on the first visit. That doesn't happen often.",
-    name: "Jordan P.", // PLACEHOLDER
-    role: "Sales Manager, Placeholder Home Center", // PLACEHOLDER
-    location: "Anytown, ST", // PLACEHOLDER
-    rating: 5,
-    photo: { src: "/placeholders/testimonial-headshot-dealer-manager.svg", alt: "Headshot placeholder for a dealer sales manager", width: 96, height: 96 },
+      "Very professional from initial conversation to delivery. They kept in touch throughout the entire process and arrived in a timely and safe manner. Highly recommend, would absolutely use again!",
+    name: "Adam K.",
+    role: "Google review for Shark Management Group LLC",
   },
   {
-    quote:
-      "They walked the lots before delivery and caught a grading issue that would've cost us a month. Straight shooters and they answer the phone.",
-    name: "Casey R.", // PLACEHOLDER
-    role: "Land Developer, Placeholder Land Co.", // PLACEHOLDER
-    location: "Sampleville, ST", // PLACEHOLDER
-    rating: 5,
-    photo: { src: "/placeholders/testimonial-headshot-land-developer.svg", alt: "Headshot placeholder for a land developer", width: 96, height: 96 },
+    quote: "Used them for transporting a tiny house on wheels. I received excellent service and they were professional and precise.",
+    name: "Kevin P.",
+    role: "Google review for Shark Management Group LLC",
   },
   {
-    quote:
-      "First home we ever bought. They explained every step, the house is dead level, and the doors close like they should. Couldn't ask for more.",
-    name: "Taylor & Sam M.", // PLACEHOLDER
-    role: "Homeowners", // PLACEHOLDER
-    location: "Exampletown, ST", // PLACEHOLDER
-    rating: 5,
-    photo: { src: "/placeholders/testimonial-headshot-homeowners.svg", alt: "Headshot placeholder for homeowners", width: 96, height: 96 },
+    quote: "Excellent company and Excellent work ethic. Thank you!!!",
+    name: "Patricia R.",
+    role: "Google review for Shark Management Group LLC",
   },
 ];
 
-// PLACEHOLDER — ALL short quotes below are invented examples.
-export const testimonialsWall: Testimonial[] = [
-  { quote: "On time, on budget, and the marriage line is tight. Our go-to crew now.", name: "Alex D.", role: "Dealer Owner", location: "Anytown, ST", rating: 5 },
-  { quote: "Set a 4-home infill project in under two weeks. Inspector had nothing to write up.", name: "Morgan T.", role: "Investor", location: "Sampleville, ST", rating: 5 },
-  { quote: "They sent photos of every pier and anchor. Made the bank and the inspector happy.", name: "Riley K.", role: "Project Manager", location: "Exampletown, ST", rating: 5 },
-  { quote: "Honest quote, no surprise add-ons. That alone earns my repeat business.", name: "Jamie L.", role: "Homeowner", location: "Testburg, ST", rating: 5 },
-  { quote: "Skirting and steps looked factory-finished. Buyers noticed.", name: "Drew H.", role: "Community Manager", location: "Anytown, ST", rating: 5 },
-  { quote: "Weather pushed our delivery twice and they rolled with it. Zero drama.", name: "Quinn B.", role: "Land Developer", location: "Sampleville, ST", rating: 5 },
-  { quote: "Re-leveled a home another crew set crooked. Doors finally close.", name: "Avery S.", role: "Homeowner", location: "Exampletown, ST", rating: 5 },
-  { quote: "Clear communication from quote to walkthrough. They just get it done.", name: "Parker W.", role: "Dealer Sales Rep", location: "Testburg, ST", rating: 4 },
-];
+// No second review wall until there are real Mobile Home Setup Pros reviews to add.
+export const testimonialsWall: Testimonial[] = [];
 
 // ---------------------------------------------------------------------------
 // Services
@@ -309,65 +292,28 @@ export const gallery = {
 };
 
 // ---------------------------------------------------------------------------
-// Video testimonial (no real video yet)
-// ---------------------------------------------------------------------------
-export const video = {
-  eyebrow: "Hear it from a customer",
-  heading: "“They made it easy.”",
-  caption: "Video coming soon — a dealer walks through a recent multi-section set.", // PLACEHOLDER
-  // PLACEHOLDER — when a real video exists, set `embedUrl` (e.g. a YouTube/Vimeo embed URL).
-  embedUrl: "",
-  poster: {
-    src: "/placeholders/video-poster-dealer-testimonial.svg",
-    alt: "Video thumbnail placeholder: dealer standing in front of a newly set home",
-    width: 1280,
-    height: 720,
-  } satisfies ImageRef,
-};
-
-// ---------------------------------------------------------------------------
 // Guarantee & badges
+// Unconfirmed warranty terms and fake certification badges are omitted.
+// Add items or badges only when the terms and the credential are real.
 // ---------------------------------------------------------------------------
 export const guarantee = {
   eyebrow: "Our promise",
   heading: "We stand behind every set.",
-  items: [
-    { icon: "shield", title: "Workmanship guarantee", body: "If something in the installation isn't right, your coordinator gets the licensed crew back out to make it right. 1-year workmanship guarantee." }, // PLACEHOLDER — confirm real terms AND which company issues the warranty
-    { icon: "badge", title: "Licensed installation partner", body: "Every install is performed by our fulfillment partner, a licensed manufactured-home setup contractor. License and insurance details available on request." }, // PLACEHOLDER — confirm partner license & coverage
-    { icon: "clipboard", title: "Inspection-ready promise", body: "Every set follows code and the manufacturer's installation manual. If something is missed on inspection, we get it corrected at no cost to you." }, // PLACEHOLDER — confirm real terms and who carries the obligation
-  ] satisfies { icon: IconName; title: string; body: string }[],
-  // PLACEHOLDER — certification badges are fake. Only show certifications actually held, and by whom
-  // (installer licenses/certifications belong to the fulfillment partner, not MHSP).
-  badges: [
-    { src: "/placeholders/badge-state-installer-license.svg", alt: "Placeholder for the fulfillment partner's state installer license badge", width: 120, height: 120 },
-    { src: "/placeholders/badge-industry-association-member.svg", alt: "Industry association membership badge placeholder", width: 120, height: 120 },
-    { src: "/placeholders/badge-manufacturer-certified-installer.svg", alt: "Placeholder for the fulfillment partner's manufacturer-certified installer badge", width: 120, height: 120 },
-    { src: "/placeholders/badge-bbb-accredited.svg", alt: "Business accreditation badge placeholder", width: 120, height: 120 },
-  ] satisfies ImageRef[],
+  items: [] as { icon: IconName; title: string; body: string }[],
+  badges: [] as ImageRef[],
 };
 
 // ---------------------------------------------------------------------------
 // Service area
+// No published headquarters or coverage list yet. Empty regions and a null map
+// hide the section, the footer list, and JSON-LD areaServed.
 // ---------------------------------------------------------------------------
 export const serviceArea = {
   eyebrow: "Service area",
   heading: "Where we work.",
-  intro: "Based in Anytown, ST. We travel up to about 250 miles for multi-home projects. Not sure if you're in range? Ask.", // PLACEHOLDER
-  // PLACEHOLDER — real states / regions go here.
-  regions: [
-    { name: "State One", detail: "Statewide" },
-    { name: "State Two", detail: "Northern & central counties" },
-    { name: "State Three", detail: "Metro areas" },
-    { name: "State Four", detail: "Eastern region" },
-    { name: "State Five", detail: "Multi-home projects only" },
-    { name: "State Six", detail: "Multi-home projects only" },
-  ],
-  map: {
-    src: "/placeholders/service-area-map.svg", // PLACEHOLDER — static map image of your coverage area
-    alt: "Map placeholder showing the general service area",
-    width: 900,
-    height: 600,
-  } satisfies ImageRef,
+  intro: "",
+  regions: [] as { name: string; detail: string }[],
+  map: null as ImageRef | null,
 };
 
 // ---------------------------------------------------------------------------
@@ -383,7 +329,7 @@ export const faq = {
     { q: "Do you handle permits and inspections?", a: "Installations are performed by our fulfillment partner's licensed crews to code and the manufacturer's installation manual, and your coordinator will work with your inspector. Permit requirements vary by county — we'll tell you what's needed and help line up permits with the licensed installer where allowed." },
     { q: "What's included in a standard setup?", a: "Placement, blocking and leveling, piers, anchors and tie-downs, and (for multi-sections) the marriage line. Skirting, steps/decks, trim-out, and utility coordination can be added — your quote spells out exactly what's in and what's not." },
     { q: "Can you handle multi-section homes?", a: "Yes — doublewides, triples, and larger. Our fulfillment partner's licensed crews join and seal the marriage line, one of the most important parts of the job and where experience shows." },
-    { q: "How far will you travel?", a: "Our core area is listed above. We regularly travel farther for multi-home projects. If you're outside the area, ask — travel may be added to the quote." }, // PLACEHOLDER
+    { q: "How far will you travel?", a: "Ask with your quote request. For multi-home projects we regularly travel farther, and travel may be added to the quote." },
     { q: "Do you work with dealers and developers on volume?", a: "Yes. We work with dealers, land developers, and investors on recurring and multi-lot projects, with scheduling built around your delivery dates." },
     { q: "Can you fix a home someone else set?", a: "Often, yes. Re-leveling, re-anchoring, and marriage-line repairs can be quoted through us and are performed by our fulfillment partner's licensed crews. Send photos with your quote request and we'll tell you what we see." },
   ],
@@ -502,11 +448,6 @@ export const quoteForm = {
 // ---------------------------------------------------------------------------
 export const footer = {
   blurb: "Quoting, onboarding, and project coordination for manufactured and mobile home setups — for dealers, developers, investors, and homeowners.",
-  // PLACEHOLDER — real links (privacy policy, terms, social) go here.
-  links: [
-    { label: "Privacy Policy", href: "#" },
-    { label: "Terms", href: "#" },
-    { label: "Facebook", href: "#" },
-    { label: "Google Reviews", href: "#" },
-  ],
+  // Real links only. An empty list hides the footer nav (no "#" links).
+  links: [] as { label: string; href: string }[],
 };

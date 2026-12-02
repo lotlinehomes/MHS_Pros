@@ -19,7 +19,6 @@ import {
   StatsBand,
   TestimonialsFeatured,
   TestimonialsWall,
-  VideoTestimonial,
 } from "@/components/sections";
 
 function jsonLd() {
@@ -42,16 +41,22 @@ function jsonLd() {
       email: business.email,
       image: `${url}/opengraph-image.jpg`,
       logo: `${url}${business.logoFull.src}`,
-      foundingDate: String(business.foundedYear),
-      address: {
-        "@type": "PostalAddress",
-        ...(a.street ? { streetAddress: a.street } : {}),
-        addressLocality: a.city,
-        addressRegion: a.region,
-        postalCode: a.postalCode,
-        addressCountry: a.country,
-      },
-      areaServed: serviceArea.regions.map((r) => ({ "@type": "AdministrativeArea", name: r.name })),
+      // Address, founding date, and areaServed are omitted until real values exist.
+      ...(a.city || a.street
+        ? {
+            address: {
+              "@type": "PostalAddress",
+              ...(a.street ? { streetAddress: a.street } : {}),
+              ...(a.city ? { addressLocality: a.city } : {}),
+              ...(a.region ? { addressRegion: a.region } : {}),
+              ...(a.postalCode ? { postalCode: a.postalCode } : {}),
+              addressCountry: a.country,
+            },
+          }
+        : {}),
+      ...(serviceArea.regions.length > 0
+        ? { areaServed: serviceArea.regions.map((r) => ({ "@type": "AdministrativeArea", name: r.name })) }
+        : {}),
       knowsAbout: ["Manufactured home setup quotes", "Project coordination", "Customer onboarding"],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
@@ -103,14 +108,13 @@ export default function Home() {
 
         {/* 9–11: show the work, then more proof */}
         <Gallery />
-        <VideoTestimonial />
         <TestimonialsWall />
         <CtaBand {...ctaBands.afterWall} />
 
-        {/* 12–13: risk reversal + where */}
+        {/* Guarantee and service area render nothing until real terms and a real coverage list exist. */}
         <Guarantee />
         <ServiceArea />
-        <CtaBand {...ctaBands.afterServiceArea} />
+        {serviceArea.regions.length > 0 && <CtaBand {...ctaBands.afterServiceArea} />}
 
         {/* 14–15: objections, then the ask */}
         <Faq />
