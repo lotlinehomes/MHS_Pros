@@ -4,14 +4,14 @@ A single-page, funnel-style landing page with one job: **get visitors to request
 
 Built with **Next.js (App Router) + TypeScript + Tailwind CSS**. Runtime dependencies are just `next`, `react`, and `react-dom`.
 
-> ⚠️ **Everything marked `// PLACEHOLDER` in `content/site.ts` is fake.** That includes testimonials, names, ratings, stats, partner logos, badges, license number, and service area. Replace each one with real, verifiable info or delete it before you rely on the site. Search the file for `PLACEHOLDER` to find them all. The contact email (`business.email`) is `alex@mobilehomesetuppros.com`.
+> ⚠️ **Anything still marked `// PLACEHOLDER` in `content/site.ts` is unconfirmed.** Search the file for `PLACEHOLDER`. The contact email (`business.email`) is `alex@mobilehomesetuppros.com`. Testimonials on the page are verbatim Google reviews of Shark Management Group LLC. The logo row uses official Clayton, Champion, Cavco, FEMA, and LotLine marks. There is no published street address, hours, coverage list, video, or certification badge until real ones are added.
 
 ## Operating model & compliance (read before editing copy)
 
 - **Mobile Home Setup Pros (MHSP)** handles all the front end: marketing, customer support, quoting, and onboarding. It handles quote requests, scoping, site-readiness coordination, and assigns a project coordinator.
 - **Our fulfillment partner** is a licensed manufactured-home setup contractor. Its licensed crews perform all physical installation and field work. The partner is not named on the site.
 
-**Rule:** MHSP must never claim to hold an installer license in its own name or to perform licensed installation itself. Don't write "we install", "our crews set", or "licensed & insured" about MHSP. Attribute licensing and field work to "our licensed fulfillment partner". The plain-English `disclosure` and the `fulfillment.licenseLine` live in `content/site.ts` and are shown in the footer.
+**Rule:** MHSP must never claim to hold an installer license in its own name or to perform licensed installation itself. Don't write "we install", "our crews set", or "licensed & insured" about MHSP. Attribute licensing and field work to "our licensed fulfillment partner". The plain-English `disclosure` lives in `content/site.ts` and is shown in the footer. `fulfillment.licenseLine` is shown there only after a real license line is filled in.
 
 > ⚖️ Have counsel confirm whether your state(s) require ads for installation work to name the licensed contractor and show its license number. If they do, add it to `fulfillment.licenseLine`.
 
@@ -65,16 +65,15 @@ That one file controls everything on the page. You shouldn't need to touch any c
 | Page title, meta description, share text                 | `seo`                                     |
 | Hero headline, subhead, buttons, trust strip             | `hero`                                    |
 | "Trusted by" partner logos                               | `logoBar.logos`                           |
-| The 4 big numbers                                        | `stats`                                   |
+| The big numbers                                          | `stats`                                   |
 | Problems / how we prevent them                           | `problemSolution`                         |
 | 3 featured testimonials (also shown beside the form)     | `testimonialsFeatured`                    |
 | Short-quote review wall                                  | `testimonialsWall`                        |
 | Service cards                                            | `services` (icons come from `components/Icon.tsx`) |
 | Process steps                                            | `processSteps`                            |
 | Project gallery photos + captions                        | `gallery.items`                           |
-| Video testimonial (add `embedUrl` when you have a video) | `video`                                   |
-| Guarantees + certification badges                        | `guarantee`                               |
-| States/regions + map image                               | `serviceArea`                             |
+| Guarantees + certification badges (hidden while empty)   | `guarantee`                               |
+| States/regions + map image (hidden while empty)         | `serviceArea`                             |
 | FAQ questions and answers                                | `faq.items`                               |
 | Text on the repeating CTA bands                          | `ctaBands`                                |
 | Form labels, thank-you message, texting-consent wording  | `quoteForm`                               |
@@ -103,29 +102,11 @@ Both logo files have a transparent background, so they sit cleanly on the cream 
 
 ---
 
-## Swapping placeholder images
+## Photos and logos
 
-Every placeholder lives in **`public/placeholders/`**. File names describe the real photo that belongs there:
+Job photos live in **`public/images/work/`**. Brand logos live in **`public/brand/`**. The “Trusted by” marks live in **`public/assets/`**. To swap one, replace the file (or point `src` in `content/site.ts` at the new file) and set `width` and `height` to the real pixel size so the aspect ratio stays correct. `alt` should describe the real image.
 
-| Placeholder file                                   | Real photo that goes there                      |
-| -------------------------------------------------- | ----------------------------------------------- |
-| `hero-crew-setting-home.svg`                       | Crew setting a home on piers (wide, ~1600×1100) |
-| `logo-partner-*.svg` (6)                           | Partner dealer / developer logos                |
-| `testimonial-headshot-*.svg` (3)                   | Customer headshots (square)                     |
-| `gallery-*.svg` (9)                                | Job photos (4:3, ~800×600 or larger)            |
-| `video-poster-dealer-testimonial.svg`              | Video thumbnail (16:9)                          |
-| `badge-*.svg` (4)                                  | Real certification / association badges         |
-| `service-area-map.svg`                             | Static map of your coverage area                |
-
-**To swap one:**
-
-1. Put the real file in `public/images/`, e.g. `public/images/hero-crew-setting-home.jpg`.
-2. In `content/site.ts`, change that item's `src` to `/images/hero-crew-setting-home.jpg`.
-3. Update `width` and `height` to the photo's real pixel size (this prevents layout shift), and make sure `alt` describes what's actually in the photo.
-
-JPG/PNG/WebP photos are resized and converted to AVIF/WebP automatically by `next/image`. To regenerate the placeholder graphics, run `node scripts/generate-placeholders.mjs`.
-
-**Remote images:** `next.config.ts` allows `https://placehold.co`. If you host photos on a CDN, add its hostname to `images.remotePatterns` there.
+JPG/PNG/WebP photos are resized and converted to AVIF/WebP automatically by `next/image`. Photos are local; there is no remote placeholder host.
 
 **Social share image:** `app/opengraph-image.jpg` (the logo on cream, 1200×630). Replace that file to change it.
 
@@ -199,5 +180,6 @@ lib/quote.ts              shared form validation
 lib/lotstack.ts           maps form answers → LotStack quote-request API
 lib/us-states.ts          state dropdown list
 public/brand/             real logo files
-public/placeholders/      placeholder images to replace
+public/assets/            official Clayton, Champion, Cavco, FEMA, and LotLine marks
+public/images/work/       job photos
 ```

@@ -9,7 +9,7 @@
  *    info (or delete it) before you rely on this site to sell. Do NOT ship fake
  *    testimonials, ratings, or stats as real.
  *  - Image paths point to /public. To swap a photo, drop your real file into
- *    /public/images (or /public/placeholders) and change the `src` here.
+ *    /public/images (or /public/assets) and change the `src` here.
  *    Keep the `alt` text accurate to what the real photo shows.
  *  - Icons are picked by name from components/Icon.tsx.
  *  - COMPLIANCE: Mobile Home Setup Pros (MHSP) is the marketing, quoting, and
@@ -39,17 +39,18 @@ export const business = {
   // No published phone number until a phone system is chosen. Contact is email-only.
   email: "alex@mobilehomesetuppros.com",
   // Street address is optional for a service-area business. Leave blank to hide it.
+  // No published street address yet — leave these blank so nothing dummy renders.
   address: {
-    street: "", // PLACEHOLDER
-    city: "Anytown", // PLACEHOLDER
-    region: "ST", // PLACEHOLDER — 2-letter state
-    postalCode: "00000", // PLACEHOLDER
+    street: "",
+    city: "",
+    region: "",
+    postalCode: "",
     country: "US",
   },
-  hours: "Mon–Fri 7am–6pm · Sat by appointment", // PLACEHOLDER
+  // No published hours yet. Leave blank to hide the hours line.
+  hours: "",
   // MHSP does not hold an installer license. See `fulfillment` below.
   roleLine: "Marketing, quoting & project coordination",
-  foundedYear: 2025, // PLACEHOLDER
   // Brand logo. The header uses a tighter crop (no tagline lines); the full lockup is used in the footer.
   logo: {
     src: "/brand/mhs-pros-logo-header.webp",
@@ -69,9 +70,9 @@ export const business = {
 // Fulfillment partner — the licensed setup contractor (not named on the site)
 // ---------------------------------------------------------------------------
 export const fulfillment = {
-  // PLACEHOLDER — legal review: many states require ads for installation work to name the
-  // licensed contractor and show its license number. Confirm with counsel and fill in if required.
-  licenseLine: "Contractor license and insurance details are available on request.",
+  // No license number is published yet. Leave blank so the footer does not show a stand-in line.
+  // When counsel confirms a required license disclosure, put that exact line here.
+  licenseLine: "",
 };
 
 /** Plain-English disclosure. Shown in the footer. */
@@ -159,7 +160,6 @@ export const logoBar = {
 export const stats = [
   { value: "40+", label: "Years combined experience" },
   { value: "1,500+", label: "Homes set" }, // PLACEHOLDER
-  { value: "6", label: "States served" }, // PLACEHOLDER
 ];
 
 // ---------------------------------------------------------------------------
@@ -292,65 +292,28 @@ export const gallery = {
 };
 
 // ---------------------------------------------------------------------------
-// Video testimonial (no real video yet)
-// ---------------------------------------------------------------------------
-export const video = {
-  eyebrow: "Hear it from a customer",
-  heading: "“They made it easy.”",
-  caption: "Video coming soon — a dealer walks through a recent multi-section set.", // PLACEHOLDER
-  // PLACEHOLDER — when a real video exists, set `embedUrl` (e.g. a YouTube/Vimeo embed URL).
-  embedUrl: "",
-  poster: {
-    src: "/placeholders/video-poster-dealer-testimonial.svg",
-    alt: "Video thumbnail placeholder: dealer standing in front of a newly set home",
-    width: 1280,
-    height: 720,
-  } satisfies ImageRef,
-};
-
-// ---------------------------------------------------------------------------
 // Guarantee & badges
+// Unconfirmed warranty terms and fake certification badges are omitted.
+// Add items or badges only when the terms and the credential are real.
 // ---------------------------------------------------------------------------
 export const guarantee = {
   eyebrow: "Our promise",
   heading: "We stand behind every set.",
-  items: [
-    { icon: "shield", title: "Workmanship guarantee", body: "If something in the installation isn't right, your coordinator gets the licensed crew back out to make it right. 1-year workmanship guarantee." }, // PLACEHOLDER — confirm real terms AND which company issues the warranty
-    { icon: "badge", title: "Licensed installation partner", body: "Every install is performed by our fulfillment partner, a licensed manufactured-home setup contractor. License and insurance details available on request." }, // PLACEHOLDER — confirm partner license & coverage
-    { icon: "clipboard", title: "Inspection-ready promise", body: "Every set follows code and the manufacturer's installation manual. If something is missed on inspection, we get it corrected at no cost to you." }, // PLACEHOLDER — confirm real terms and who carries the obligation
-  ] satisfies { icon: IconName; title: string; body: string }[],
-  // PLACEHOLDER — certification badges are fake. Only show certifications actually held, and by whom
-  // (installer licenses/certifications belong to the fulfillment partner, not MHSP).
-  badges: [
-    { src: "/placeholders/badge-state-installer-license.svg", alt: "Placeholder for the fulfillment partner's state installer license badge", width: 120, height: 120 },
-    { src: "/placeholders/badge-industry-association-member.svg", alt: "Industry association membership badge placeholder", width: 120, height: 120 },
-    { src: "/placeholders/badge-manufacturer-certified-installer.svg", alt: "Placeholder for the fulfillment partner's manufacturer-certified installer badge", width: 120, height: 120 },
-    { src: "/placeholders/badge-bbb-accredited.svg", alt: "Business accreditation badge placeholder", width: 120, height: 120 },
-  ] satisfies ImageRef[],
+  items: [] as { icon: IconName; title: string; body: string }[],
+  badges: [] as ImageRef[],
 };
 
 // ---------------------------------------------------------------------------
 // Service area
+// No published headquarters or coverage list yet. Empty regions and a null map
+// hide the section, the footer list, and JSON-LD areaServed.
 // ---------------------------------------------------------------------------
 export const serviceArea = {
   eyebrow: "Service area",
   heading: "Where we work.",
-  intro: "Based in Anytown, ST. We travel up to about 250 miles for multi-home projects. Not sure if you're in range? Ask.", // PLACEHOLDER
-  // PLACEHOLDER — real states / regions go here.
-  regions: [
-    { name: "State One", detail: "Statewide" },
-    { name: "State Two", detail: "Northern & central counties" },
-    { name: "State Three", detail: "Metro areas" },
-    { name: "State Four", detail: "Eastern region" },
-    { name: "State Five", detail: "Multi-home projects only" },
-    { name: "State Six", detail: "Multi-home projects only" },
-  ],
-  map: {
-    src: "/placeholders/service-area-map.svg", // PLACEHOLDER — static map image of your coverage area
-    alt: "Map placeholder showing the general service area",
-    width: 900,
-    height: 600,
-  } satisfies ImageRef,
+  intro: "",
+  regions: [] as { name: string; detail: string }[],
+  map: null as ImageRef | null,
 };
 
 // ---------------------------------------------------------------------------
@@ -366,7 +329,7 @@ export const faq = {
     { q: "Do you handle permits and inspections?", a: "Installations are performed by our fulfillment partner's licensed crews to code and the manufacturer's installation manual, and your coordinator will work with your inspector. Permit requirements vary by county — we'll tell you what's needed and help line up permits with the licensed installer where allowed." },
     { q: "What's included in a standard setup?", a: "Placement, blocking and leveling, piers, anchors and tie-downs, and (for multi-sections) the marriage line. Skirting, steps/decks, trim-out, and utility coordination can be added — your quote spells out exactly what's in and what's not." },
     { q: "Can you handle multi-section homes?", a: "Yes — doublewides, triples, and larger. Our fulfillment partner's licensed crews join and seal the marriage line, one of the most important parts of the job and where experience shows." },
-    { q: "How far will you travel?", a: "Our core area is listed above. We regularly travel farther for multi-home projects. If you're outside the area, ask — travel may be added to the quote." }, // PLACEHOLDER
+    { q: "How far will you travel?", a: "Ask with your quote request. For multi-home projects we regularly travel farther, and travel may be added to the quote." },
     { q: "Do you work with dealers and developers on volume?", a: "Yes. We work with dealers, land developers, and investors on recurring and multi-lot projects, with scheduling built around your delivery dates." },
     { q: "Can you fix a home someone else set?", a: "Often, yes. Re-leveling, re-anchoring, and marriage-line repairs can be quoted through us and are performed by our fulfillment partner's licensed crews. Send photos with your quote request and we'll tell you what we see." },
   ],
@@ -485,11 +448,6 @@ export const quoteForm = {
 // ---------------------------------------------------------------------------
 export const footer = {
   blurb: "Quoting, onboarding, and project coordination for manufactured and mobile home setups — for dealers, developers, investors, and homeowners.",
-  // PLACEHOLDER — real links (privacy policy, terms, social) go here.
-  links: [
-    { label: "Privacy Policy", href: "#" },
-    { label: "Terms", href: "#" },
-    { label: "Facebook", href: "#" },
-    { label: "Google Reviews", href: "#" },
-  ],
+  // Real links only. An empty list hides the footer nav (no "#" links).
+  links: [] as { label: string; href: string }[],
 };

@@ -20,7 +20,6 @@ import {
   testimonialsFeatured,
   testimonialsSection,
   testimonialsWall,
-  video,
   type Testimonial,
 } from "@/content/site";
 import { Icon, Stars } from "@/components/Icon";
@@ -170,9 +169,9 @@ export function StatsBand() {
   return (
     <section aria-label="By the numbers" className="border-y-4 border-navy-900 bg-navy-900">
       <Container className="py-12 sm:py-14">
-        <dl className="mx-auto grid w-full max-w-5xl grid-cols-3 items-start gap-x-2 text-center sm:gap-x-0 sm:divide-x-2 sm:divide-dashed sm:divide-cream/20">
+        <dl className="mx-auto flex w-full max-w-3xl flex-col items-center justify-center gap-y-10 text-center sm:flex-row sm:items-start sm:divide-x-2 sm:divide-dashed sm:divide-cream/20">
           {stats.map((s) => (
-            <div key={s.label} className="flex flex-col-reverse px-1 sm:px-4" data-reveal>
+            <div key={s.label} className="flex w-full max-w-xs flex-col-reverse px-4 sm:flex-1" data-reveal>
               <dt className="mt-2 font-display text-xs font-bold uppercase italic tracking-wider text-cream-300 sm:text-sm md:text-base">{s.label}</dt>
               <dd className="whitespace-nowrap font-display text-3xl font-black tracking-tight text-cream-50 sm:text-5xl lg:text-6xl">{s.value}</dd>
             </div>
@@ -362,88 +361,65 @@ export function Gallery() {
   );
 }
 
-/* ------------------------------------------------------------------- Video */
-export function VideoTestimonial() {
-  return (
-    <Section labelledBy="video-heading" className="pt-0 sm:pt-0 lg:pt-0">
-      <SectionHeading id="video-heading" eyebrow={video.eyebrow} heading={video.heading} />
-      <div className="mx-auto max-w-4xl" data-reveal>
-        <div className="relative aspect-video overflow-hidden rounded-2xl border-4 border-navy-900 bg-navy-900 shadow-retro">
-          {video.embedUrl ? (
-            <iframe
-              src={video.embedUrl}
-              title={video.caption}
-              className="absolute inset-0 h-full w-full"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          ) : (
-            <>
-              <Image src={video.poster.src} alt={video.poster.alt} fill sizes="(min-width: 896px) 896px, 100vw" className="object-cover" />
-              <div className="absolute inset-0 grid place-items-center bg-navy-950/30">
-                <span className="grid h-20 w-20 place-items-center rounded-full border-4 border-cream-50 bg-brick text-cream-50 shadow-retro sm:h-24 sm:w-24" aria-hidden="true">
-                  <Icon name="play" className="ml-1 h-9 w-9 sm:h-10 sm:w-10" />
-                </span>
-              </div>
-            </>
-          )}
-        </div>
-        <p className="mt-4 text-center italic text-ink">{video.caption}</p>
-      </div>
-    </Section>
-  );
-}
-
 /* --------------------------------------------------------------- Guarantee */
 export function Guarantee() {
+  if (guarantee.items.length === 0 && guarantee.badges.length === 0) return null;
   return (
     <Section labelledBy="guarantee-heading">
       <SectionHeading id="guarantee-heading" eyebrow={guarantee.eyebrow} heading={guarantee.heading} />
-      <ul className="grid gap-7 md:grid-cols-3">
-        {guarantee.items.map((g) => (
-          <li key={g.title} className={`p-7 text-center ${card} shadow-retro`} data-reveal>
-            <span className="mx-auto grid h-16 w-16 place-items-center rounded-full border-4 border-brick bg-navy-900 text-cream-50">
-              <Icon name={g.icon} className="h-7 w-7" />
-            </span>
-            <h3 className="mt-4 font-display text-xl font-extrabold italic text-navy-900">{g.title}</h3>
-            <p className="mt-2 text-ink">{g.body}</p>
-          </li>
-        ))}
-      </ul>
-      <ul className="mt-14 flex flex-wrap items-center justify-center gap-6 sm:gap-10" aria-label="Certifications and memberships" data-reveal>
-        {guarantee.badges.map((b) => (
-          <li key={b.src}>
-            <Image src={b.src} alt={b.alt} width={b.width} height={b.height} className="h-20 w-20 sm:h-24 sm:w-24" />
-          </li>
-        ))}
-      </ul>
+      {guarantee.items.length > 0 && (
+        <ul className="grid gap-7 md:grid-cols-3">
+          {guarantee.items.map((g) => (
+            <li key={g.title} className={`p-7 text-center ${card} shadow-retro`} data-reveal>
+              <span className="mx-auto grid h-16 w-16 place-items-center rounded-full border-4 border-brick bg-navy-900 text-cream-50">
+                <Icon name={g.icon} className="h-7 w-7" />
+              </span>
+              <h3 className="mt-4 font-display text-xl font-extrabold italic text-navy-900">{g.title}</h3>
+              <p className="mt-2 text-ink">{g.body}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+      {guarantee.badges.length > 0 && (
+        <ul className="mt-14 flex flex-wrap items-center justify-center gap-6 sm:gap-10" aria-label="Certifications and memberships" data-reveal>
+          {guarantee.badges.map((b) => (
+            <li key={b.src}>
+              <Image src={b.src} alt={b.alt} width={b.width} height={b.height} className="h-20 w-20 sm:h-24 sm:w-24" />
+            </li>
+          ))}
+        </ul>
+      )}
     </Section>
   );
 }
 
 /* ------------------------------------------------------------ Service area */
 export function ServiceArea() {
+  if (serviceArea.regions.length === 0 && !serviceArea.map) return null;
   return (
     <Section labelledBy="area-heading" className="border-y-2 border-navy-900/10 bg-cream-200/70">
-      <div className="grid items-center gap-10 lg:grid-cols-2">
+      <div className={`grid items-center gap-10 ${serviceArea.map ? "lg:grid-cols-2" : ""}`}>
         <div>
-          <SectionHeading id="area-heading" eyebrow={serviceArea.eyebrow} heading={serviceArea.heading} intro={serviceArea.intro} align="left" />
-          <ul className="grid gap-3 sm:grid-cols-2" data-reveal>
-            {serviceArea.regions.map((r) => (
-              <li key={r.name} className="flex items-start gap-3 rounded-lg border-2 border-navy-900 bg-cream-50 p-4">
-                <Icon name="pin" className="mt-0.5 h-5 w-5 shrink-0 text-brick" />
-                <div>
-                  <div className="font-display font-extrabold text-navy-900">{r.name}</div>
-                  <div className="text-sm text-ink">{r.detail}</div>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <SectionHeading id="area-heading" eyebrow={serviceArea.eyebrow} heading={serviceArea.heading} intro={serviceArea.intro || undefined} align="left" />
+          {serviceArea.regions.length > 0 && (
+            <ul className="grid gap-3 sm:grid-cols-2" data-reveal>
+              {serviceArea.regions.map((r) => (
+                <li key={r.name} className="flex items-start gap-3 rounded-lg border-2 border-navy-900 bg-cream-50 p-4">
+                  <Icon name="pin" className="mt-0.5 h-5 w-5 shrink-0 text-brick" />
+                  <div>
+                    <div className="font-display font-extrabold text-navy-900">{r.name}</div>
+                    <div className="text-sm text-ink">{r.detail}</div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
-        <div className="overflow-hidden rounded-2xl border-4 border-navy-900 shadow-retro" data-reveal>
-          <Image src={serviceArea.map.src} alt={serviceArea.map.alt} width={serviceArea.map.width} height={serviceArea.map.height} sizes="(min-width: 1024px) 560px, 100vw" className="h-auto w-full" />
-        </div>
+        {serviceArea.map && (
+          <div className="overflow-hidden rounded-2xl border-4 border-navy-900 shadow-retro" data-reveal>
+            <Image src={serviceArea.map.src} alt={serviceArea.map.alt} width={serviceArea.map.width} height={serviceArea.map.height} sizes="(min-width: 1024px) 560px, 100vw" className="h-auto w-full" />
+          </div>
+        )}
       </div>
     </Section>
   );
@@ -512,7 +488,7 @@ export function QuoteSection() {
                   Submit a quote request
                 </a>
               </div>
-              <p className="mt-3 text-sm">{business.hours}</p>
+              {business.hours ? <p className="mt-3 text-sm">{business.hours}</p> : null}
             </div>
           </aside>
         </div>
@@ -525,10 +501,13 @@ export function QuoteSection() {
 export function SiteFooter() {
   const year = new Date().getFullYear();
   const a = business.address;
+  const place = [a.street, a.city, [a.region, a.postalCode].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+  const showArea = serviceArea.regions.length > 0;
+  const showLinks = footer.links.length > 0;
   return (
     <footer className="border-t-8 border-brick bg-navy-950 pb-28 pt-14 text-cream-200 md:pb-10">
       <Container>
-        <div className="grid gap-10 md:grid-cols-3">
+        <div className={`grid gap-10 ${showArea || showLinks ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
           <div>
             <div className="inline-block rounded-xl border-2 border-cream-50 bg-cream p-2">
               <Image src={business.logoFull.src} alt={business.logoFull.alt} width={business.logoFull.width} height={business.logoFull.height} sizes="240px" className="h-auto w-56" />
@@ -556,36 +535,48 @@ export function SiteFooter() {
                   </span>
                 </a>
               </li>
-              <li className="inline-flex items-center gap-2">
-                <Icon name="pin" className="h-4 w-4" />
-                {[a.street, a.city, `${a.region} ${a.postalCode}`].filter(Boolean).join(", ")}
-              </li>
-              <li className="inline-flex items-center gap-2">
-                <Icon name="clock" className="h-4 w-4" /> {business.hours}
-              </li>
+              {place ? (
+                <li className="inline-flex items-center gap-2">
+                  <Icon name="pin" className="h-4 w-4" />
+                  {place}
+                </li>
+              ) : null}
+              {business.hours ? (
+                <li className="inline-flex items-center gap-2">
+                  <Icon name="clock" className="h-4 w-4" /> {business.hours}
+                </li>
+              ) : null}
             </ul>
           </div>
-          <div>
-            <h2 className="font-display text-sm font-extrabold uppercase italic tracking-wider text-cream-50">Service area</h2>
-            <p className="mt-3 text-sm">{serviceArea.regions.map((r) => r.name).join(" ★ ")}</p>
-            <nav aria-label="Footer" className="mt-5">
-              <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-                {footer.links.map((l) => (
-                  <li key={l.label}>
-                    <a href={l.href} className="underline-offset-4 hover:text-cream-50 hover:underline">
-                      {l.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
+          {showArea || showLinks ? (
+            <div>
+              {showArea && (
+                <>
+                  <h2 className="font-display text-sm font-extrabold uppercase italic tracking-wider text-cream-50">Service area</h2>
+                  <p className="mt-3 text-sm">{serviceArea.regions.map((r) => r.name).join(" ★ ")}</p>
+                </>
+              )}
+              {showLinks && (
+                <nav aria-label="Footer" className={showArea ? "mt-5" : ""}>
+                  <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                    {footer.links.map((l) => (
+                      <li key={l.label}>
+                        <a href={l.href} className="underline-offset-4 hover:text-cream-50 hover:underline">
+                          {l.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              )}
+            </div>
+          ) : null}
         </div>
         {/* Licensing disclosure */}
         <div className="mt-12 border-t border-cream/15 pt-8 text-sm">
           <h2 className="font-display text-sm font-extrabold uppercase italic tracking-wider text-cream-50">Licensing</h2>
           <p className="mt-2 max-w-3xl leading-relaxed">{disclosure}</p>
-          <p className="mt-2 max-w-3xl leading-relaxed">{fulfillment.licenseLine}</p>
+          {fulfillment.licenseLine ? <p className="mt-2 max-w-3xl leading-relaxed">{fulfillment.licenseLine}</p> : null}
         </div>
         <p className="mt-8 border-t border-cream/15 pt-6 text-xs">
           © {year} {business.name}. All rights reserved.
