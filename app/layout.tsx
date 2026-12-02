@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     title: seo.title,
     description: seo.description,
   },
-  formatDetection: { telephone: true },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {

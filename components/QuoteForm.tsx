@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import { business, quoteForm } from "@/content/site";
+import { EmailButton } from "@/components/ui";
 import {
   dataUrlBytes,
   emptyQuote,
@@ -186,11 +187,16 @@ export function QuoteForm() {
           <Icon name="check" className="h-9 w-9" />
         </span>
         <p className="font-display text-2xl font-extrabold text-navy-900">{quoteForm.successHeading}</p>
-        <p className="mt-3 text-lg text-ink">{quoteForm.successBody}</p>
-        <a href={business.phoneHref} className="mt-5 inline-flex items-center gap-2 font-display text-xl font-extrabold text-brick underline-offset-4 hover:underline">
-          <Icon name="phone" className="h-5 w-5" />
-          {business.phoneDisplay}
-        </a>
+        <p className="mt-3 max-w-full text-lg text-ink">
+          {quoteForm.successBody}{" "}
+          <a href={`mailto:${business.email}`} className="break-words font-bold text-navy-900 underline decoration-brick decoration-2 underline-offset-4">
+            {business.email}
+          </a>
+          .
+        </p>
+        <div className="mt-5 w-full max-w-full">
+          <EmailButton className="w-full" />
+        </div>
       </div>
     );
   }
@@ -350,7 +356,7 @@ export function QuoteForm() {
           <>
             {field("name", "Full name", { autoComplete: "name" })}
             <div className="grid gap-5 sm:grid-cols-2">
-              {field("phone", "Phone", { type: "tel", autoComplete: "tel", inputMode: "tel", placeholder: "(555) 555-5555" })}
+              {field("phone", "Phone", { type: "tel", autoComplete: "tel", inputMode: "tel", placeholder: "Your phone number" })}
               {field("email", "Email", { type: "email", autoComplete: "email", inputMode: "email" })}
             </div>
             {radios("customerType", "I am a…", o.customerType, { cols: "grid-cols-2 lg:grid-cols-3" })}
@@ -558,7 +564,13 @@ export function QuoteForm() {
       {status === "error" && (
         <p role="alert" className="mt-6 flex items-start gap-2 rounded-lg bg-red-50 p-3 text-sm font-medium text-red-800">
           <Icon name="alert" className="mt-0.5 h-5 w-5 shrink-0" />
-          {quoteForm.errorMessage}
+          <span className="min-w-0">
+            {quoteForm.errorMessage}{" "}
+            <a href={`mailto:${business.email}`} className="break-words font-bold underline">
+              {business.email}
+            </a>
+            .
+          </span>
         </p>
       )}
 

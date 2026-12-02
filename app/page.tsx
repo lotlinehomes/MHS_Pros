@@ -39,7 +39,6 @@ function jsonLd() {
       description: `${seo.description} ${disclosure}`,
       slogan: business.roleLine,
       url,
-      telephone: business.phoneHref.replace("tel:", ""),
       email: business.email,
       image: `${url}/opengraph-image.jpg`,
       logo: `${url}${business.logoFull.src}`,
