@@ -124,9 +124,6 @@ export const hero = {
     height: 1086,
   } satisfies ImageRef,
   trust: {
-    rating: 4.9, // PLACEHOLDER
-    ratingCount: "120+", // PLACEHOLDER
-    ratingSource: "Google reviews", // PLACEHOLDER
     licensedLabel: "Licensed partner installs",
     licensedSub: "By our licensed fulfillment partner", // PLACEHOLDER — legal: may need partner name + license #
     yearsLabel: "40 yrs combined experience", // PLACEHOLDER — confirm attribution
@@ -141,14 +138,18 @@ export const hero = {
 // ---------------------------------------------------------------------------
 export const logoBar = {
   heading: "Trusted by dealers and developers",
+  // Official marks, rasterized without redrawing. Shark Management's site has no partner-logo row.
+  // Clayton — https://www.claytonhomes.com/images/clayton-logo.svg (blue #0071C8 from that file)
+  // Champion — header logo from championhomes.com, on navy #03426D from their champion-homes-logo.jpg
+  // Cavco — https://www.cavcohomes.com/binaries/content/gallery/cavco/logos/cavco_logo.svg
+  // FEMA — https://commons.wikimedia.org/wiki/File:FEMA_logo.svg
+  // LotLine — https://lotlinehomes.com/assets/lotline-logo-DWYRv3fW.png (transparent margin cropped)
   logos: [
-    // PLACEHOLDER — every logo below is fake. Only show real partners who said yes.
-    { src: "/placeholders/logo-partner-dealer-1.svg", alt: "Partner dealer logo placeholder 1", width: 160, height: 48 },
-    { src: "/placeholders/logo-partner-dealer-2.svg", alt: "Partner dealer logo placeholder 2", width: 160, height: 48 },
-    { src: "/placeholders/logo-partner-developer-3.svg", alt: "Land developer logo placeholder 3", width: 160, height: 48 },
-    { src: "/placeholders/logo-partner-community-4.svg", alt: "Community operator logo placeholder 4", width: 160, height: 48 },
-    { src: "/placeholders/logo-partner-investor-5.svg", alt: "Investor group logo placeholder 5", width: 160, height: 48 },
-    { src: "/placeholders/logo-partner-manufacturer-6.svg", alt: "Manufacturer logo placeholder 6", width: 160, height: 48 },
+    { src: "/assets/clayton-homes.png", alt: "Clayton Homes logo", width: 1600, height: 588 },
+    { src: "/assets/champion-homes.png", alt: "Champion Homes logo", width: 1394, height: 339 },
+    { src: "/assets/cavco.png", alt: "Cavco logo", width: 1600, height: 827 },
+    { src: "/assets/fema.png", alt: "FEMA logo", width: 1800, height: 638 },
+    { src: "/assets/lotline-homes.png", alt: "LotLine Homes logo", width: 267, height: 95 },
   ] satisfies ImageRef[],
 };
 
@@ -159,7 +160,6 @@ export const stats = [
   { value: "40+", label: "Years combined experience" },
   { value: "1,500+", label: "Homes set" }, // PLACEHOLDER
   { value: "6", label: "States served" }, // PLACEHOLDER
-  { value: "98%", label: "On-time setups" }, // PLACEHOLDER
 ];
 
 // ---------------------------------------------------------------------------
@@ -191,16 +191,19 @@ export type Testimonial = {
   quote: string;
   name: string;
   role: string;
-  location: string;
-  rating: number;
+  location?: string;
+  /** Only set when the star count came with the review. Do not invent one. */
+  rating?: number;
   photo?: ImageRef;
 };
 
-// PLACEHOLDER — ALL testimonials below are invented examples. Replace with real
-// customer quotes (with their permission) before launch.
+// Verbatim Google reviews of the licensed installation partner, Shark Management Group LLC
+// (730 Main St #275, North Myrtle Beach, SC 29582). Do not paraphrase.
 export const testimonialsSection = {
-  featuredEyebrow: "What customers say",
-  featuredHeading: "Dealers, developers, and homeowners call us back.",
+  featuredEyebrow: "Verified Google reviews",
+  featuredHeading: "Reviews of our licensed installation partner.",
+  featuredIntro:
+    "These are verified Google reviews of Shark Management Group LLC, the licensed setup contractor that performs the installation.",
   wallEyebrow: "More reviews",
   wallHeading: "Job after job, the same story.",
 };
@@ -208,44 +211,24 @@ export const testimonialsSection = {
 export const testimonialsFeatured: Testimonial[] = [
   {
     quote:
-      "We had three homes land the same week and they set all three without a hiccup. Every one passed inspection on the first visit. That doesn't happen often.",
-    name: "Jordan P.", // PLACEHOLDER
-    role: "Sales Manager, Placeholder Home Center", // PLACEHOLDER
-    location: "Anytown, ST", // PLACEHOLDER
-    rating: 5,
-    photo: { src: "/placeholders/testimonial-headshot-dealer-manager.svg", alt: "Headshot placeholder for a dealer sales manager", width: 96, height: 96 },
+      "Very professional from initial conversation to delivery. They kept in touch throughout the entire process and arrived in a timely and safe manner. Highly recommend, would absolutely use again!",
+    name: "Adam K.",
+    role: "Google review for Shark Management Group LLC",
   },
   {
-    quote:
-      "They walked the lots before delivery and caught a grading issue that would've cost us a month. Straight shooters and they answer the phone.",
-    name: "Casey R.", // PLACEHOLDER
-    role: "Land Developer, Placeholder Land Co.", // PLACEHOLDER
-    location: "Sampleville, ST", // PLACEHOLDER
-    rating: 5,
-    photo: { src: "/placeholders/testimonial-headshot-land-developer.svg", alt: "Headshot placeholder for a land developer", width: 96, height: 96 },
+    quote: "Used them for transporting a tiny house on wheels. I received excellent service and they were professional and precise.",
+    name: "Kevin P.",
+    role: "Google review for Shark Management Group LLC",
   },
   {
-    quote:
-      "First home we ever bought. They explained every step, the house is dead level, and the doors close like they should. Couldn't ask for more.",
-    name: "Taylor & Sam M.", // PLACEHOLDER
-    role: "Homeowners", // PLACEHOLDER
-    location: "Exampletown, ST", // PLACEHOLDER
-    rating: 5,
-    photo: { src: "/placeholders/testimonial-headshot-homeowners.svg", alt: "Headshot placeholder for homeowners", width: 96, height: 96 },
+    quote: "Excellent company and Excellent work ethic. Thank you!!!",
+    name: "Patricia R.",
+    role: "Google review for Shark Management Group LLC",
   },
 ];
 
-// PLACEHOLDER — ALL short quotes below are invented examples.
-export const testimonialsWall: Testimonial[] = [
-  { quote: "On time, on budget, and the marriage line is tight. Our go-to crew now.", name: "Alex D.", role: "Dealer Owner", location: "Anytown, ST", rating: 5 },
-  { quote: "Set a 4-home infill project in under two weeks. Inspector had nothing to write up.", name: "Morgan T.", role: "Investor", location: "Sampleville, ST", rating: 5 },
-  { quote: "They sent photos of every pier and anchor. Made the bank and the inspector happy.", name: "Riley K.", role: "Project Manager", location: "Exampletown, ST", rating: 5 },
-  { quote: "Honest quote, no surprise add-ons. That alone earns my repeat business.", name: "Jamie L.", role: "Homeowner", location: "Testburg, ST", rating: 5 },
-  { quote: "Skirting and steps looked factory-finished. Buyers noticed.", name: "Drew H.", role: "Community Manager", location: "Anytown, ST", rating: 5 },
-  { quote: "Weather pushed our delivery twice and they rolled with it. Zero drama.", name: "Quinn B.", role: "Land Developer", location: "Sampleville, ST", rating: 5 },
-  { quote: "Re-leveled a home another crew set crooked. Doors finally close.", name: "Avery S.", role: "Homeowner", location: "Exampletown, ST", rating: 5 },
-  { quote: "Clear communication from quote to walkthrough. They just get it done.", name: "Parker W.", role: "Dealer Sales Rep", location: "Testburg, ST", rating: 4 },
-];
+// No second review wall until there are real Mobile Home Setup Pros reviews to add.
+export const testimonialsWall: Testimonial[] = [];
 
 // ---------------------------------------------------------------------------
 // Services

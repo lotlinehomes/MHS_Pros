@@ -64,7 +64,6 @@ export function SiteHeader() {
 export function Hero() {
   const t = hero.trust;
   const trustItems = [
-    { icon: null, top: <Stars rating={t.rating} className="h-4 w-4" />, bottom: `${t.rating} from ${t.ratingCount} ${t.ratingSource}` },
     { icon: "shield" as const, top: t.licensedLabel, bottom: t.licensedSub },
     { icon: "clock" as const, top: t.yearsLabel, bottom: t.yearsSub },
     { icon: "home" as const, top: t.homesLabel, bottom: t.homesSub },
@@ -121,11 +120,11 @@ export function Hero() {
 
       {/* Trust strip */}
       <Container className="relative pb-4">
-        <ul className="grid grid-cols-2 gap-0.5 overflow-hidden rounded-xl border-2 border-navy-900 bg-navy-900/25 shadow-retro md:grid-cols-4" aria-label="Why customers trust us">
-          {trustItems.map((item, i) => (
-            <li key={i} className="flex flex-col items-start gap-1.5 bg-cream-50 p-4 sm:p-5">
-              <div className="flex items-center gap-2 font-display font-extrabold text-navy-900">
-                {item.icon && <Icon name={item.icon} className="h-5 w-5 shrink-0 text-brick" />}
+        <ul className="grid grid-cols-1 gap-0.5 overflow-hidden rounded-xl border-2 border-navy-900 bg-navy-900/25 shadow-retro sm:grid-cols-3" aria-label="Why customers trust us">
+          {trustItems.map((item) => (
+            <li key={item.top} className="flex flex-col items-center gap-1.5 bg-cream-50 p-4 text-center sm:p-5">
+              <div className="flex items-center justify-center gap-2 font-display font-extrabold text-navy-900">
+                <Icon name={item.icon} className="h-5 w-5 shrink-0 text-brick" />
                 <span className="text-sm sm:text-base">{item.top}</span>
               </div>
               <span className="text-xs text-ink sm:text-sm">{item.bottom}</span>
@@ -147,10 +146,17 @@ export function LogoBar() {
           {logoBar.heading}
           <span aria-hidden="true" className="ml-2 text-brick">★</span>
         </h2>
-        <ul className="grid grid-cols-2 items-center gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-6" data-reveal>
+        <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-8 lg:flex-nowrap lg:gap-x-8" data-reveal>
           {logoBar.logos.map((logo) => (
-            <li key={logo.src} className="flex justify-center">
-              <Image src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} className="h-10 w-auto opacity-75 mix-blend-multiply grayscale sepia transition hover:opacity-100" />
+            <li key={logo.src} className="flex h-16 w-[46%] items-center justify-center sm:w-[30%] lg:h-[4.5rem] lg:w-auto lg:flex-1">
+              <Image
+                src={logo.src}
+                alt={logo.alt}
+                width={logo.width}
+                height={logo.height}
+                sizes="(min-width: 1024px) 200px, 46vw"
+                className="h-12 w-auto max-w-full object-contain sm:h-14"
+              />
             </li>
           ))}
         </ul>
@@ -164,11 +170,11 @@ export function StatsBand() {
   return (
     <section aria-label="By the numbers" className="border-y-4 border-navy-900 bg-navy-900">
       <Container className="py-12 sm:py-14">
-        <dl className="grid grid-cols-2 gap-y-10 text-center md:grid-cols-4 md:divide-x-2 md:divide-dashed md:divide-cream/20">
+        <dl className="mx-auto grid w-full max-w-5xl grid-cols-3 items-start gap-x-2 text-center sm:gap-x-0 sm:divide-x-2 sm:divide-dashed sm:divide-cream/20">
           {stats.map((s) => (
-            <div key={s.label} className="flex flex-col-reverse px-2" data-reveal>
-              <dt className="mt-2 font-display text-sm font-bold uppercase italic tracking-wider text-cream-300 sm:text-base">{s.label}</dt>
-              <dd className="font-display text-4xl font-black tracking-tight text-cream-50 sm:text-5xl lg:text-6xl">{s.value}</dd>
+            <div key={s.label} className="flex flex-col-reverse px-1 sm:px-4" data-reveal>
+              <dt className="mt-2 font-display text-xs font-bold uppercase italic tracking-wider text-cream-300 sm:text-sm md:text-base">{s.label}</dt>
+              <dd className="whitespace-nowrap font-display text-3xl font-black tracking-tight text-cream-50 sm:text-5xl lg:text-6xl">{s.value}</dd>
             </div>
           ))}
         </dl>
@@ -220,13 +226,14 @@ export function ProblemSolution() {
 
 /* ------------------------------------------------------------ Testimonials */
 function TestimonialCard({ t, compact = false }: { t: Testimonial; compact?: boolean }) {
+  const byline = t.location ? `${t.role} · ${t.location}` : t.role;
   return (
     <figure className={`relative flex h-full flex-col ${card} ${compact ? "p-5 shadow-retro-sm" : "p-6 shadow-retro sm:p-7"}`}>
       <span aria-hidden="true" className={`pointer-events-none absolute right-4 top-1 font-script leading-none text-brick/25 ${compact ? "text-6xl" : "text-8xl"}`}>
         &ldquo;
       </span>
-      <Stars rating={t.rating} className={compact ? "h-4 w-4" : "h-5 w-5"} />
-      <blockquote className={`mt-4 flex-1 text-navy-900 ${compact ? "text-base" : "text-lg leading-relaxed"}`}>
+      {typeof t.rating === "number" && <Stars rating={t.rating} className={compact ? "h-4 w-4" : "h-5 w-5"} />}
+      <blockquote className={`flex-1 text-navy-900 ${typeof t.rating === "number" ? "mt-4" : "mt-6"} ${compact ? "text-base" : "text-lg leading-relaxed"}`}>
         <p>&ldquo;{t.quote}&rdquo;</p>
       </blockquote>
       <figcaption className="mt-5 flex items-center gap-3 border-t-2 border-dashed border-navy-900/20 pt-4">
@@ -235,9 +242,7 @@ function TestimonialCard({ t, compact = false }: { t: Testimonial; compact?: boo
         )}
         <div>
           <div className="font-display font-extrabold text-navy-900">{t.name}</div>
-          <div className="text-sm text-ink">
-            {t.role} · {t.location}
-          </div>
+          <div className="text-sm text-ink">{byline}</div>
         </div>
       </figcaption>
     </figure>
@@ -247,7 +252,12 @@ function TestimonialCard({ t, compact = false }: { t: Testimonial; compact?: boo
 export function TestimonialsFeatured() {
   return (
     <Section labelledBy="testimonials-heading" className="border-y-2 border-navy-900/10 bg-cream-200/70">
-      <SectionHeading id="testimonials-heading" eyebrow={testimonialsSection.featuredEyebrow} heading={testimonialsSection.featuredHeading} />
+      <SectionHeading
+        id="testimonials-heading"
+        eyebrow={testimonialsSection.featuredEyebrow}
+        heading={testimonialsSection.featuredHeading}
+        intro={testimonialsSection.featuredIntro}
+      />
       <ul className="grid gap-7 md:grid-cols-3">
         {testimonialsFeatured.map((t) => (
           <li key={t.name} data-reveal>
@@ -260,6 +270,7 @@ export function TestimonialsFeatured() {
 }
 
 export function TestimonialsWall() {
+  if (testimonialsWall.length === 0) return null;
   return (
     <Section labelledBy="wall-heading" className="border-y-2 border-navy-900/10 bg-cream-200/70">
       <SectionHeading id="wall-heading" eyebrow={testimonialsSection.wallEyebrow} heading={testimonialsSection.wallHeading} />
@@ -483,8 +494,8 @@ export function QuoteSection() {
             <ul className="mt-5 space-y-4">
               {side.map((t) => (
                 <li key={t.name} className="rounded-xl border-2 border-cream/20 bg-navy-800 p-5">
-                  <Stars rating={t.rating} tone="dark" className="h-4 w-4" />
-                  <blockquote className="mt-3 text-cream-200">
+                  {typeof t.rating === "number" && <Stars rating={t.rating} tone="dark" className="h-4 w-4" />}
+                  <blockquote className={typeof t.rating === "number" ? "mt-3 text-cream-200" : "text-cream-200"}>
                     <p>&ldquo;{t.quote}&rdquo;</p>
                   </blockquote>
                   <p className="mt-3 text-sm font-semibold text-cream-50">
