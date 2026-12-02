@@ -1,7 +1,7 @@
 /**
  * ============================================================================
  *  SITE CONTENT — the ONLY file you need to edit to change words, numbers,
- *  testimonials, logos, photos, phone, email, and service area.
+ *  testimonials, logos, photos, email, and service area.
  * ============================================================================
  *
  *  Rules of the road:
@@ -36,9 +36,7 @@ export const business = {
   name: "Mobile Home Setup Pros",
   shortName: "MHS Pros",
   tagline: "Manufactured & mobile home setup, done right the first time.",
-  phoneDisplay: "(555) 555-0123", // PLACEHOLDER
-  phoneHref: "tel:+15555550123", // PLACEHOLDER — keep digits in sync with phoneDisplay
-  smsHref: "sms:+15555550123", // PLACEHOLDER
+  // No published phone number until a phone system is chosen. Contact is email-only.
   email: "quotes@example.com", // PLACEHOLDER
   // Street address is optional for a service-area business. Leave blank to hide it.
   address: {
@@ -119,7 +117,6 @@ export const hero = {
   subhead:
     "One point of contact from quote to final walkthrough. We scope the job and coordinate your site — the setup itself is performed by the crews of our fulfillment partner, a licensed setup contractor.",
   primaryCta: "Get My Setup Quote",
-  secondaryCtaPrefix: "Call",
   image: {
     src: "/images/work/01-finished-charcoal-white-gravel-drive.webp",
     alt: "Finished charcoal and white manufactured home with block skirting, wood entry steps and a new gravel driveway",
@@ -413,8 +410,8 @@ export const quoteForm = {
   submitLabel: "Send My Quote Request",
   submittingLabel: "Sending…",
   successHeading: "We got your request — we'll reach out within one business day.",
-  successBody: "Need us sooner? Give us a call.",
-  errorMessage: "Something went wrong sending your request. Please try again or call us.",
+  successBody: "Need us sooner?",
+  errorMessage: "Something went wrong sending your request. Please try again or email us.",
   // Answer choices. lib/lotstack.ts maps these exact strings to LotStack's values —
   // if you rename one, update the matching map in lib/lotstack.ts too.
   options: {

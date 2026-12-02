@@ -4,7 +4,7 @@ A single-page, funnel-style landing page with one job: **get visitors to request
 
 Built with **Next.js (App Router) + TypeScript + Tailwind CSS**. Runtime dependencies are just `next`, `react`, and `react-dom`.
 
-> ⚠️ **Everything marked `// PLACEHOLDER` in `content/site.ts` is fake.** That includes testimonials, names, ratings, stats, partner logos, badges, the phone number, email, license number, and service area. Replace each one with real, verifiable info or delete it before you rely on the site. Search the file for `PLACEHOLDER` to find them all.
+> ⚠️ **Everything marked `// PLACEHOLDER` in `content/site.ts` is fake.** That includes testimonials, names, ratings, stats, partner logos, badges, the email address, license number, and service area. Replace each one with real, verifiable info or delete it before you rely on the site. Search the file for `PLACEHOLDER` to find them all.
 
 ## Operating model & compliance (read before editing copy)
 
@@ -58,7 +58,7 @@ That one file controls everything on the page. You shouldn't need to touch any c
 
 | What you want to change                                  | Look for in `content/site.ts`             |
 | -------------------------------------------------------- | ----------------------------------------- |
-| Phone, email, hours, address, logo                       | `business`                                |
+| Email, hours, address, logo                              | `business`                                |
 | Licensing disclosure (footer)                            | `disclosure`, `fulfillment`               |
 | Quote form questions, answer choices, service checkboxes | `quoteForm`                               |
 | Prices                                                   | **LotStack** Pricebook (not this repo)    |
@@ -80,7 +80,7 @@ That one file controls everything on the page. You shouldn't need to touch any c
 | Form labels, thank-you message, texting-consent wording  | `quoteForm`                               |
 | Footer blurb + links (privacy, terms, social)            | `footer`                                  |
 
-When you change the phone number, update **both** `phoneDisplay` (what people see) and `phoneHref` / `smsHref` (what gets dialed).
+The site does not publish a phone number. Every former call button is a `mailto:` link to `business.email` (“Shoot us an email” or “Email us here”). The quote form still asks for the customer’s own phone so the team can follow up — that field is not a business number.
 
 ### Brand look → `app/globals.css` + `app/layout.tsx`
 

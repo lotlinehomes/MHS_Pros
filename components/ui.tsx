@@ -102,15 +102,39 @@ export function QuoteButton({
   );
 }
 
-export function CallButton({ tone = "light", className = "", label }: { tone?: "dark" | "light"; className?: string; label?: string }) {
+/** Mailto button. The address comes from `business.email`. */
+export function EmailButton({
+  tone = "light",
+  className = "",
+  label = "Shoot us an email",
+  size = "md",
+}: {
+  tone?: "dark" | "light";
+  className?: string;
+  label?: string;
+  /** compact: header scale. bar: equal column in the sticky mobile bar. */
+  size?: "md" | "lg" | "compact" | "bar";
+}) {
   const styles =
     tone === "dark"
       ? "border-cream-50/70 text-cream-50 hover:border-cream-50 hover:bg-cream-50/10"
       : "border-navy-900 bg-cream-50 text-navy-900 shadow-retro-sm hover:bg-white";
+  const sizing =
+    size === "lg"
+      ? "min-h-12 px-5 py-3 text-lg tracking-wide sm:whitespace-nowrap sm:px-6"
+      : size === "compact"
+        ? "min-h-11 gap-1.5 px-2.5 py-2 text-xs tracking-normal sm:px-3 sm:text-sm sm:tracking-wide"
+        : size === "bar"
+          ? "min-h-12 w-full px-2 py-2 text-sm leading-tight tracking-normal"
+          : "min-h-12 px-5 py-3 text-base tracking-wide sm:whitespace-nowrap sm:px-6";
   return (
-    <a href={business.phoneHref} className={`${btnBase} ${styles} ${className}`}>
-      <Icon name="phone" className="h-5 w-5" />
-      {label ?? business.phoneDisplay}
+    <a
+      href={`mailto:${business.email}`}
+      aria-label={label}
+      className={`inline-flex items-center justify-center gap-2 rounded-lg border-2 text-center font-display font-extrabold uppercase italic transition duration-150 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 ${sizing} ${styles} ${className}`}
+    >
+      <Icon name="mail" className="h-5 w-5 shrink-0" />
+      <span className={size === "compact" ? "max-[430px]:sr-only" : undefined}>{label}</span>
     </a>
   );
 }
@@ -130,7 +154,7 @@ export function CtaBand({ heading, body, button }: { heading: string; body: stri
           </div>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <QuoteButton tone="onBrick">{button}</QuoteButton>
-            <CallButton tone="dark" />
+            <EmailButton tone="dark" label="Shoot us an email" />
           </div>
         </Container>
       </div>

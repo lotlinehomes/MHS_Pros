@@ -25,7 +25,7 @@ import {
 } from "@/content/site";
 import { Icon, Stars } from "@/components/Icon";
 import { QuoteForm } from "@/components/QuoteForm";
-import { CallButton, Container, QuoteButton, QUOTE_ANCHOR, Section, SectionHeading, StarRule } from "@/components/ui";
+import { Container, EmailButton, QuoteButton, QUOTE_ANCHOR, Section, SectionHeading, StarRule } from "@/components/ui";
 
 const card = "rounded-xl border-2 border-navy-900 bg-cream-50";
 
@@ -47,14 +47,7 @@ export function SiteHeader() {
           />
         </a>
         <div className="flex items-center gap-2 sm:gap-5">
-          <a
-            href={business.phoneHref}
-            className="hidden min-h-11 items-center gap-2 rounded-lg px-2 font-display text-lg font-extrabold text-navy-900 hover:text-brick min-[340px]:inline-flex"
-            aria-label={`Call ${business.phoneDisplay}`}
-          >
-            <Icon name="phone" className="h-5 w-5" />
-            <span className="hidden sm:inline">{business.phoneDisplay}</span>
-          </a>
+          <EmailButton label="Email us here" size="compact" className="max-[339px]:hidden" />
           <a
             href={QUOTE_ANCHOR}
             className="inline-flex min-h-11 items-center rounded-lg border-2 border-navy-900 bg-brick px-4 font-display text-sm font-extrabold uppercase italic tracking-wide text-cream-50 shadow-retro-sm transition hover:bg-brick-dark sm:text-base"
@@ -102,9 +95,9 @@ export function Hero() {
             <span className="mt-2 block font-script text-4xl leading-tight text-brick sm:text-5xl lg:text-[3.6rem]">{hero.headlineAccent}</span>
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">{hero.subhead}</p>
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
             <QuoteButton size="lg">{hero.primaryCta}</QuoteButton>
-            <CallButton label={`${hero.secondaryCtaPrefix} ${business.phoneDisplay}`} className="text-lg" />
+            <EmailButton label="Shoot us an email" size="lg" />
           </div>
         </div>
 
@@ -502,11 +495,10 @@ export function QuoteSection() {
             </ul>
             <div className="mt-6 rounded-xl border-2 border-dashed border-cream/35 p-5 text-cream-200">
               <p className="font-display font-extrabold italic text-cream-50">Rather talk it through?</p>
-              <a href={business.phoneHref} className="mt-1 inline-flex items-center gap-2 font-display text-2xl font-black text-cream-50 underline decoration-brick decoration-4 underline-offset-4 hover:text-cream-300">
-                <Icon name="phone" className="h-5 w-5" />
-                {business.phoneDisplay}
-              </a>
-              <p className="mt-1 text-sm">{business.hours}</p>
+              <div className="mt-3">
+                <EmailButton tone="dark" label="Shoot us an email" />
+              </div>
+              <p className="mt-3 text-sm">{business.hours}</p>
             </div>
           </aside>
         </div>
@@ -533,9 +525,7 @@ export function SiteFooter() {
             <h2 className="font-display text-sm font-extrabold uppercase italic tracking-wider text-cream-50">Contact</h2>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
-                <a href={business.phoneHref} className="inline-flex items-center gap-2 hover:text-cream-50">
-                  <Icon name="phone" className="h-4 w-4" /> {business.phoneDisplay}
-                </a>
+                <EmailButton tone="light" label="Email us here" />
               </li>
               <li>
                 <a href={`mailto:${business.email}`} className="inline-flex items-center gap-2 hover:text-cream-50">
@@ -586,12 +576,7 @@ export function MobileCtaBar() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t-4 border-navy-900 bg-cream-50/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
       <div className="grid grid-cols-2 gap-3">
-        <a
-          href={business.phoneHref}
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border-2 border-navy-900 bg-cream-50 font-display font-extrabold uppercase italic text-navy-900"
-        >
-          <Icon name="phone" className="h-5 w-5" /> Call
-        </a>
+        <EmailButton label="Email us here" size="bar" />
         <a
           href={QUOTE_ANCHOR}
           className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border-2 border-navy-900 bg-brick font-display font-extrabold uppercase italic text-cream-50 shadow-retro-sm"
