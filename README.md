@@ -4,7 +4,7 @@ A single-page, funnel-style landing page with one job: **get visitors to request
 
 Built with **Next.js (App Router) + TypeScript + Tailwind CSS**. Runtime dependencies are just `next`, `react`, and `react-dom`.
 
-> ⚠️ **Everything marked `// PLACEHOLDER` in `content/site.ts` is fake.** That includes testimonials, names, ratings, stats, partner logos, badges, the email address, license number, and service area. Replace each one with real, verifiable info or delete it before you rely on the site. Search the file for `PLACEHOLDER` to find them all.
+> ⚠️ **Everything marked `// PLACEHOLDER` in `content/site.ts` is fake.** That includes testimonials, names, ratings, stats, partner logos, badges, license number, and service area. Replace each one with real, verifiable info or delete it before you rely on the site. Search the file for `PLACEHOLDER` to find them all. The contact email (`business.email`) is `alex@mobilehomesetuppros.com`.
 
 ## Operating model & compliance (read before editing copy)
 
@@ -80,7 +80,7 @@ That one file controls everything on the page. You shouldn't need to touch any c
 | Form labels, thank-you message, texting-consent wording  | `quoteForm`                               |
 | Footer blurb + links (privacy, terms, social)            | `footer`                                  |
 
-The site does not publish a phone number. Every former call button is a `mailto:` link to `business.email` (“Shoot us an email” or “Email us here”). The quote form still asks for the customer’s own phone so the team can follow up — that field is not a business number.
+The site does not publish a phone number. Former call buttons are `mailto:alex@mobilehomesetuppros.com` (“Email us at alex@mobilehomesetuppros.com”). Quote buttons and “Submit a quote request” links go to `#quote`. The quote form still asks for the customer’s own phone so the team can follow up — that field is not a business number.
 
 ### Brand look → `app/globals.css` + `app/layout.tsx`
 

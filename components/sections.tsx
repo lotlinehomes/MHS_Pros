@@ -47,7 +47,7 @@ export function SiteHeader() {
           />
         </a>
         <div className="flex items-center gap-2 sm:gap-5">
-          <EmailButton label="Email us here" size="compact" className="max-[339px]:hidden" />
+          <EmailButton size="compact" className="max-[339px]:hidden" />
           <a
             href={QUOTE_ANCHOR}
             className="inline-flex min-h-11 items-center rounded-lg border-2 border-navy-900 bg-brick px-4 font-display text-sm font-extrabold uppercase italic tracking-wide text-cream-50 shadow-retro-sm transition hover:bg-brick-dark sm:text-base"
@@ -97,7 +97,7 @@ export function Hero() {
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">{hero.subhead}</p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
             <QuoteButton size="lg">{hero.primaryCta}</QuoteButton>
-            <EmailButton label="Shoot us an email" size="lg" />
+            <EmailButton size="lg" />
           </div>
         </div>
 
@@ -494,9 +494,12 @@ export function QuoteSection() {
               ))}
             </ul>
             <div className="mt-6 rounded-xl border-2 border-dashed border-cream/35 p-5 text-cream-200">
-              <p className="font-display font-extrabold italic text-cream-50">Rather talk it through?</p>
-              <div className="mt-3">
-                <EmailButton tone="dark" label="Shoot us an email" />
+              <p className="font-display font-extrabold italic text-cream-50">Email us, or send a quote request.</p>
+              <div className="mt-3 flex flex-col items-start gap-3">
+                <EmailButton tone="dark" />
+                <a href={QUOTE_ANCHOR} className="inline-flex items-center gap-2 font-display text-base font-extrabold uppercase italic text-cream-50 underline decoration-brick decoration-4 underline-offset-4 hover:text-cream-300">
+                  Submit a quote request
+                </a>
               </div>
               <p className="mt-3 text-sm">{business.hours}</p>
             </div>
@@ -525,11 +528,21 @@ export function SiteFooter() {
             <h2 className="font-display text-sm font-extrabold uppercase italic tracking-wider text-cream-50">Contact</h2>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
-                <EmailButton tone="light" label="Email us here" />
+                <EmailButton tone="light" />
               </li>
               <li>
-                <a href={`mailto:${business.email}`} className="inline-flex items-center gap-2 hover:text-cream-50">
-                  <Icon name="mail" className="h-4 w-4" /> {business.email}
+                <a href={QUOTE_ANCHOR} className="inline-flex items-center gap-2 font-display font-extrabold uppercase italic text-cream-50 underline decoration-brick decoration-2 underline-offset-4 hover:text-cream-200">
+                  Submit a quote request
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${business.email}`} className="inline-flex items-center gap-2 break-words hover:text-cream-50">
+                  <Icon name="mail" className="h-4 w-4 shrink-0" />
+                  <span>
+                    {business.email.slice(0, business.email.indexOf("@") + 1)}
+                    <wbr />
+                    {business.email.slice(business.email.indexOf("@") + 1)}
+                  </span>
                 </a>
               </li>
               <li className="inline-flex items-center gap-2">
@@ -575,8 +588,8 @@ export function SiteFooter() {
 export function MobileCtaBar() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t-4 border-navy-900 bg-cream-50/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
-      <div className="grid grid-cols-2 gap-3">
-        <EmailButton label="Email us here" size="bar" />
+      <div className="grid grid-cols-1 gap-2 min-[540px]:grid-cols-2">
+        <EmailButton size="bar" />
         <a
           href={QUOTE_ANCHOR}
           className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border-2 border-navy-900 bg-brick font-display font-extrabold uppercase italic text-cream-50 shadow-retro-sm"

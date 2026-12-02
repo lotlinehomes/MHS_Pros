@@ -37,7 +37,7 @@ export const business = {
   shortName: "MHS Pros",
   tagline: "Manufactured & mobile home setup, done right the first time.",
   // No published phone number until a phone system is chosen. Contact is email-only.
-  email: "quotes@example.com", // PLACEHOLDER
+  email: "alex@mobilehomesetuppros.com",
   // Street address is optional for a service-area business. Leave blank to hide it.
   address: {
     street: "", // PLACEHOLDER
@@ -410,8 +410,8 @@ export const quoteForm = {
   submitLabel: "Send My Quote Request",
   submittingLabel: "Sending…",
   successHeading: "We got your request — we'll reach out within one business day.",
-  successBody: "Need us sooner?",
-  errorMessage: "Something went wrong sending your request. Please try again or email us.",
+  successBody: "Need us sooner? Email us at",
+  errorMessage: "Something went wrong sending your request. Please try again or email us at",
   // Answer choices. lib/lotstack.ts maps these exact strings to LotStack's values —
   // if you rename one, update the matching map in lib/lotstack.ts too.
   options: {
