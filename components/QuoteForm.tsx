@@ -2,7 +2,6 @@
 
 import { useId, useRef, useState } from "react";
 import { business, quoteForm } from "@/content/site";
-import { EmailButton } from "@/components/ui";
 import {
   dataUrlBytes,
   emptyQuote,
@@ -194,9 +193,10 @@ export function QuoteForm() {
           </a>
           .
         </p>
-        <div className="mt-5 w-full max-w-full">
-          <EmailButton className="w-full" />
-        </div>
+        <a href={business.phoneHref} className="mt-5 inline-flex items-center gap-2 font-display text-xl font-extrabold text-brick underline-offset-4 hover:underline">
+          <Icon name="phone" className="h-5 w-5" />
+          {business.phoneDisplay}
+        </a>
       </div>
     );
   }
