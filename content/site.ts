@@ -316,11 +316,11 @@ export const serviceArea = {
   eyebrow: "Service Area",
   heading: "Serving six states across the Southeast.",
   intro:
-    "Headquartered in North Myrtle Beach, SC, we coordinate mobile and manufactured home setups across six states, from Virginia down to Florida and west to Tennessee. Not sure whether a site is in range? Ask.",
+    "Headquartered in Greensboro, NC, we coordinate mobile and manufactured home setups across six states, from Virginia down to Florida and west to Tennessee. Not sure whether a site is in range? Ask.",
   regions: [
     { name: "Virginia", detail: "" },
-    { name: "North Carolina", detail: "" },
-    { name: "South Carolina", detail: "Headquarters" },
+    { name: "North Carolina", detail: "Headquarters" },
+    { name: "South Carolina", detail: "" },
     { name: "Georgia", detail: "" },
     { name: "Florida", detail: "" },
     { name: "Tennessee", detail: "" },
@@ -328,8 +328,8 @@ export const serviceArea = {
   map: null as ImageRef | null,
   headquarters: {
     label: "Headquarters",
-    street: "730 Main St #275",
-    locality: "North Myrtle Beach, SC 29582",
+    street: "2020 New Garden Road, Suite E",
+    locality: "Greensboro, NC 27410",
   } as { label: string; street: string; locality: string } | null,
 };
 
