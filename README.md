@@ -4,7 +4,7 @@ A single-page, funnel-style landing page with one job: **get visitors to request
 
 Built with **Next.js (App Router) + TypeScript + Tailwind CSS**. Runtime dependencies are just `next`, `react`, and `react-dom`.
 
-> ⚠️ **Anything still marked `// PLACEHOLDER` in `content/site.ts` is unconfirmed.** Search the file for `PLACEHOLDER`. The contact email (`business.email`) is `alex@mobilehomesetuppros.com`. Testimonials on the page are verbatim Google reviews of Shark Management Group LLC. The logo row uses official Clayton, Champion, Cavco, FEMA, and LotLine marks. There is no published street address, hours, coverage list, video, or certification badge until real ones are added.
+> ⚠️ **Anything still marked `// PLACEHOLDER` in `content/site.ts` is unconfirmed.** Search the file for `PLACEHOLDER`. The contact phone is `(336) 502-0198` and the contact email (`business.email`) is `alex@mobilehomesetuppros.com`. Testimonials on the page are verbatim Google reviews of Shark Management Group LLC. The logo row uses official Clayton, Champion, Cavco, FEMA, and LotLine marks. There is no published street address, hours, coverage list, video, or certification badge until real ones are added.
 
 ## Operating model & compliance (read before editing copy)
 
@@ -58,7 +58,7 @@ That one file controls everything on the page. You shouldn't need to touch any c
 
 | What you want to change                                  | Look for in `content/site.ts`             |
 | -------------------------------------------------------- | ----------------------------------------- |
-| Email, hours, address, logo                              | `business`                                |
+| Phone, email, hours, address, logo                       | `business`                                |
 | Licensing disclosure (footer)                            | `disclosure`, `fulfillment`               |
 | Quote form questions, answer choices, service checkboxes | `quoteForm`                               |
 | Prices                                                   | **LotStack** Pricebook (not this repo)    |
@@ -79,7 +79,7 @@ That one file controls everything on the page. You shouldn't need to touch any c
 | Form labels, thank-you message, texting-consent wording  | `quoteForm`                               |
 | Footer blurb + links (privacy, terms, social)            | `footer`                                  |
 
-The site does not publish a phone number. Former call buttons are `mailto:alex@mobilehomesetuppros.com` (“Email us at alex@mobilehomesetuppros.com”). Quote buttons and “Submit a quote request” links go to `#quote`. The quote form still asks for the customer’s own phone so the team can follow up — that field is not a business number.
+When you change the phone number, update **both** `phoneDisplay` (what people see, `(336) 502-0198`) and `phoneHref` (what gets dialed, `tel:+13365020198`). That number is linked in the header, hero, quote sidebar, footer, mobile bar, quote-success state, and the repeating call-to-action bands. Quote buttons and “Submit a quote request” links go to `#quote`. The footer and form messages still include `mailto:alex@mobilehomesetuppros.com`. The quote form still asks for the customer’s own phone so the team can follow up — that field is not the business number.
 
 ### Brand look → `app/globals.css` + `app/layout.tsx`
 

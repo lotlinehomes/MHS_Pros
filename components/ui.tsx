@@ -102,55 +102,15 @@ export function QuoteButton({
   );
 }
 
-/** Renders the business address with a break opportunity after “@”. */
-function EmailAddress({ className = "" }: { className?: string }) {
-  const at = business.email.indexOf("@");
-  const user = at === -1 ? business.email : business.email.slice(0, at + 1);
-  const domain = at === -1 ? "" : business.email.slice(at + 1);
-  return (
-    <span className={`break-words font-sans font-bold normal-case not-italic tracking-normal ${className}`}>
-      {user}
-      {domain ? <wbr /> : null}
-      {domain}
-    </span>
-  );
-}
-
-/** Mailto button. Visible copy is “Email us at” plus `business.email`. */
-export function EmailButton({
-  tone = "light",
-  className = "",
-  size = "md",
-}: {
-  tone?: "dark" | "light";
-  className?: string;
-  /** compact: header scale. bar: equal column in the sticky mobile bar. */
-  size?: "md" | "lg" | "compact" | "bar";
-}) {
-  const label = `Email us at ${business.email}`;
+export function CallButton({ tone = "light", className = "", label }: { tone?: "dark" | "light"; className?: string; label?: string }) {
   const styles =
     tone === "dark"
       ? "border-cream-50/70 text-cream-50 hover:border-cream-50 hover:bg-cream-50/10"
       : "border-navy-900 bg-cream-50 text-navy-900 shadow-retro-sm hover:bg-white";
-  const sizing =
-    size === "lg"
-      ? "min-h-12 min-w-0 max-w-full px-5 py-3 text-base tracking-wide sm:px-6 sm:text-lg"
-      : size === "compact"
-        ? "min-h-11 min-w-0 max-w-full gap-1.5 px-2.5 py-2 text-xs tracking-normal sm:max-w-[16rem] sm:px-3 sm:text-sm lg:max-w-none"
-        : size === "bar"
-          ? "min-h-12 w-full min-w-0 max-w-full px-2 py-2 text-xs leading-tight tracking-normal"
-          : "min-h-12 min-w-0 max-w-full px-4 py-3 text-sm tracking-wide sm:px-5 sm:text-base";
   return (
-    <a
-      href={`mailto:${business.email}`}
-      aria-label={label}
-      className={`inline-flex items-center justify-center gap-2 rounded-lg border-2 text-center font-display font-extrabold italic transition duration-150 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 ${sizing} ${styles} ${className}`}
-    >
-      <Icon name="mail" className="h-5 w-5 shrink-0" />
-      <span className={`min-w-0 leading-tight ${size === "compact" ? "max-sm:sr-only" : ""}`}>
-        <span className="uppercase">Email us at </span>
-        <EmailAddress />
-      </span>
+    <a href={business.phoneHref} className={`${btnBase} ${styles} ${className}`}>
+      <Icon name="phone" className="h-5 w-5" />
+      {label ?? business.phoneDisplay}
     </a>
   );
 }
@@ -170,7 +130,7 @@ export function CtaBand({ heading, body, button }: { heading: string; body: stri
           </div>
           <div className="flex w-full min-w-0 flex-col gap-3 sm:w-auto sm:max-w-full sm:flex-row sm:flex-wrap sm:justify-end">
             <QuoteButton tone="onBrick">{button}</QuoteButton>
-            <EmailButton tone="dark" />
+            <CallButton tone="dark" />
           </div>
         </Container>
       </div>

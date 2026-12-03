@@ -1,7 +1,7 @@
 /**
  * ============================================================================
  *  SITE CONTENT — the ONLY file you need to edit to change words, numbers,
- *  testimonials, logos, photos, email, and service area.
+ *  testimonials, logos, photos, phone, email, and service area.
  * ============================================================================
  *
  *  Rules of the road:
@@ -36,7 +36,8 @@ export const business = {
   name: "Mobile Home Setup Pros",
   shortName: "MHS Pros",
   tagline: "Manufactured & mobile home setup, done right the first time.",
-  // No published phone number until a phone system is chosen. Contact is email-only.
+  phoneDisplay: "(336) 502-0198",
+  phoneHref: "tel:+13365020198",
   email: "alex@mobilehomesetuppros.com",
   // Street address is optional for a service-area business. Leave blank to hide it.
   // No published street address yet — leave these blank so nothing dummy renders.
@@ -118,6 +119,7 @@ export const hero = {
   subhead:
     "One point of contact from quote to final walkthrough. We scope the job and coordinate your site — the setup itself is performed by the crews of our fulfillment partner, a licensed setup contractor.",
   primaryCta: "Get My Setup Quote",
+  secondaryCtaPrefix: "Call",
   image: {
     src: "/images/work/01-finished-charcoal-white-gravel-drive.webp",
     alt: "Finished charcoal and white manufactured home with block skirting, wood entry steps and a new gravel driveway",
