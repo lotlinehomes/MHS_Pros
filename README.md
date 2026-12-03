@@ -4,7 +4,7 @@ A single-page, funnel-style landing page with one job: **get visitors to request
 
 Built with **Next.js (App Router) + TypeScript + Tailwind CSS**. Runtime dependencies are just `next`, `react`, and `react-dom`.
 
-> ⚠️ **Anything still marked `// PLACEHOLDER` in `content/site.ts` is unconfirmed.** Search the file for `PLACEHOLDER`. The contact phone is `(336) 502-0198` and the contact email (`business.email`) is `alex@mobilehomesetuppros.com`. Testimonials on the page are verbatim Google reviews of Shark Management Group LLC. The logo row uses official Clayton, Champion, Cavco, FEMA, and LotLine marks. There is no published street address, hours, coverage list, video, or certification badge until real ones are added.
+> ⚠️ **Anything still marked `// PLACEHOLDER` in `content/site.ts` is unconfirmed.** Search the file for `PLACEHOLDER`. The contact phone is `(336) 502-0198` and the contact email (`business.email`) is `alex@mobilehomesetuppros.com`. Testimonials on the page are verbatim Google reviews of Shark Management Group LLC. The logo row uses official Clayton, Champion, Cavco, FEMA, and LotLine marks. The service-area section lists six states and the North Myrtle Beach headquarters (`730 Main St #275`). Hours, a footer street address, video, and certification badges stay hidden until real ones are added.
 
 ## Operating model & compliance (read before editing copy)
 

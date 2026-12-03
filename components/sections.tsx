@@ -402,27 +402,56 @@ export function Guarantee() {
 
 /* ------------------------------------------------------------ Service area */
 export function ServiceArea() {
-  if (serviceArea.regions.length === 0 && !serviceArea.map) return null;
+  const hq = serviceArea.headquarters;
+  const showPanel = Boolean(hq);
+  const showMap = Boolean(serviceArea.map) && !showPanel;
+  if (serviceArea.regions.length === 0 && !showMap && !showPanel) return null;
   return (
-    <Section labelledBy="area-heading" className="border-y-2 border-navy-900/10 bg-cream-200/70">
-      <div className={`grid items-center gap-10 ${serviceArea.map ? "lg:grid-cols-2" : ""}`}>
+    <Section id="service-area" labelledBy="area-heading" className="border-y-2 border-navy-900/10 bg-cream-200/70">
+      <div className={`grid items-stretch gap-8 p-6 sm:p-8 lg:gap-10 lg:p-10 ${showPanel || showMap ? "lg:grid-cols-[1.2fr_1fr]" : ""} ${card} shadow-retro`}>
         <div>
           <SectionHeading id="area-heading" eyebrow={serviceArea.eyebrow} heading={serviceArea.heading} intro={serviceArea.intro || undefined} align="left" />
           {serviceArea.regions.length > 0 && (
             <ul className="grid gap-3 sm:grid-cols-2" data-reveal>
               {serviceArea.regions.map((r) => (
-                <li key={r.name} className="flex items-start gap-3 rounded-lg border-2 border-navy-900 bg-cream-50 p-4">
-                  <Icon name="pin" className="mt-0.5 h-5 w-5 shrink-0 text-brick" />
+                <li key={r.name} className="flex items-center gap-3 rounded-lg border-2 border-navy-900 bg-cream p-4">
+                  <Icon name="pin" className="h-5 w-5 shrink-0 text-brick" />
                   <div>
                     <div className="font-display font-extrabold text-navy-900">{r.name}</div>
-                    <div className="text-sm text-ink">{r.detail}</div>
+                    {r.detail ? <div className="text-sm text-ink">{r.detail}</div> : null}
                   </div>
                 </li>
               ))}
             </ul>
           )}
         </div>
-        {serviceArea.map && (
+        {hq && (
+          <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-xl bg-navy-900 px-6 py-10 text-center text-cream-50 sm:px-8 sm:py-12" data-reveal>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 [background:repeating-radial-gradient(circle_at_50%_38%,transparent_0_26px,rgb(252_246_236/0.08)_26px_27px)]"
+            />
+            <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[34%] aspect-square w-52 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-navy-950 bg-brick sm:w-60" />
+            <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[34%] aspect-square w-64 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-dashed border-cream/30 sm:w-72" />
+            <div className="relative rounded-xl border-2 border-cream-50 bg-cream p-3">
+              <Image
+                src={business.logo.src}
+                alt={business.logo.alt}
+                width={business.logo.width}
+                height={business.logo.height}
+                sizes="220px"
+                className="h-auto w-44 sm:w-52"
+              />
+            </div>
+            <p className="relative mt-6 font-display text-sm font-extrabold uppercase italic tracking-[0.18em] text-cream-300">{hq.label}</p>
+            <address className="relative mt-2 not-italic text-base leading-relaxed text-cream-50 sm:text-lg">
+              {hq.street}
+              <br />
+              {hq.locality}
+            </address>
+          </div>
+        )}
+        {showMap && serviceArea.map && (
           <div className="overflow-hidden rounded-2xl border-4 border-navy-900 shadow-retro" data-reveal>
             <Image src={serviceArea.map.src} alt={serviceArea.map.alt} width={serviceArea.map.width} height={serviceArea.map.height} sizes="(min-width: 1024px) 560px, 100vw" className="h-auto w-full" />
           </div>

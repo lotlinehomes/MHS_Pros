@@ -307,15 +307,30 @@ export const guarantee = {
 
 // ---------------------------------------------------------------------------
 // Service area
-// No published headquarters or coverage list yet. Empty regions and a null map
-// hide the section, the footer list, and JSON-LD areaServed.
+// Empty regions, a null map, and a null headquarters hide the section.
+// The footer list and JSON-LD areaServed follow `regions`.
+// The street address lives here (the panel), not on `business.address`,
+// so the footer contact block stays unchanged.
 // ---------------------------------------------------------------------------
 export const serviceArea = {
-  eyebrow: "Service area",
-  heading: "Where we work.",
-  intro: "",
-  regions: [] as { name: string; detail: string }[],
+  eyebrow: "Service Area",
+  heading: "Serving six states across the Southeast.",
+  intro:
+    "Headquartered in North Myrtle Beach, SC, we coordinate mobile and manufactured home setups across six states, from Virginia down to Florida and west to Tennessee. Not sure whether a site is in range? Ask.",
+  regions: [
+    { name: "Virginia", detail: "" },
+    { name: "North Carolina", detail: "" },
+    { name: "South Carolina", detail: "Headquarters" },
+    { name: "Georgia", detail: "" },
+    { name: "Florida", detail: "" },
+    { name: "Tennessee", detail: "" },
+  ],
   map: null as ImageRef | null,
+  headquarters: {
+    label: "Headquarters",
+    street: "730 Main St #275",
+    locality: "North Myrtle Beach, SC 29582",
+  } as { label: string; street: string; locality: string } | null,
 };
 
 // ---------------------------------------------------------------------------

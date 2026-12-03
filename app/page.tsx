@@ -112,7 +112,7 @@ export default function Home() {
         <TestimonialsWall />
         <CtaBand {...ctaBands.afterWall} />
 
-        {/* Guarantee and service area render nothing until real terms and a real coverage list exist. */}
+        {/* Guarantee renders nothing until real terms exist. */}
         <Guarantee />
         <ServiceArea />
         {serviceArea.regions.length > 0 && <CtaBand {...ctaBands.afterServiceArea} />}
