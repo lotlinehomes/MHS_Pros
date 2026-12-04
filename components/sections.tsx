@@ -96,7 +96,7 @@ export function Hero() {
   ];
   return (
     <section id="top" aria-labelledby="hero-heading" className="relative overflow-hidden">
-      <Container className="relative grid items-center gap-12 pb-12 pt-10 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pb-16 lg:pt-20">
+      <Container className="relative grid items-start gap-12 pb-16 pt-14 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pb-14 lg:pt-24">
         <div className="min-w-0">
           <h1 id="hero-heading">
             <span className="block font-display text-4xl font-black leading-[1.05] tracking-tight text-navy-900 text-balance sm:text-5xl lg:text-6xl">
@@ -104,7 +104,7 @@ export function Hero() {
             </span>
             <span className="mt-2 block font-script text-4xl leading-tight text-brick sm:text-5xl lg:text-[3.6rem]">{hero.headlineAccent}</span>
           </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">{hero.subhead}</p>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">{hero.subhead}</p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
             <QuoteButton size="lg">{hero.primaryCta}</QuoteButton>
             <CallButton label={`${hero.secondaryCtaPrefix} ${business.phoneDisplay}`} className="text-lg" />
