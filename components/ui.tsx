@@ -130,7 +130,7 @@ export function CtaBand({ heading, body, button }: { heading: string; body: stri
           </div>
           <div className="flex w-full min-w-0 flex-col gap-3 sm:w-auto sm:max-w-full sm:flex-row sm:flex-wrap sm:justify-end">
             <QuoteButton tone="onBrick">{button}</QuoteButton>
-            <CallButton tone="dark" />
+            <CallButton tone="dark" label={`Call ${business.phoneDisplay}`} />
           </div>
         </Container>
       </div>

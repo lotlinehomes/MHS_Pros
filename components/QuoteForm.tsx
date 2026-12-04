@@ -1,14 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useRef, useState } from "react";
-import { business, quoteForm } from "@/content/site";
+import { business, quoteForm, serviceArea } from "@/content/site";
 import {
   dataUrlBytes,
   emptyQuote,
   enforceFoundationRule,
+  INQUIRY_DEALER,
   PHOTO_LIMITS,
   type DrywallAnswer,
   type FoundationChoice,
+  type InquiryType,
   type QuoteErrors,
   type QuoteInput,
   validateQuote,
@@ -66,7 +69,7 @@ async function compressImage(file: File): Promise<string> {
 }
 
 export function QuoteForm() {
-  const [values, setValues] = useState<QuoteInput>(emptyQuote);
+  const [values, setValues] = useState<QuoteInput>({ ...emptyQuote, inquiryType: INQUIRY_DEALER });
   const [errors, setErrors] = useState<QuoteErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [photoBusy, setPhotoBusy] = useState(false);
@@ -80,6 +83,19 @@ export function QuoteForm() {
   function set<K extends keyof QuoteInput>(key: K, value: QuoteInput[K]) {
     setValues((v) => ({ ...v, [key]: value }));
     if (errors[key]) setErrors((e) => ({ ...e, [key]: undefined }));
+  }
+
+  function setInquiry(next: InquiryType) {
+    setValues((v) => ({ ...v, inquiryType: next }));
+    setErrors({});
+  }
+
+  function toggleServiceState(code: string) {
+    const selected = new Set(values.serviceStates.split(",").filter(Boolean));
+    if (selected.has(code)) selected.delete(code);
+    else selected.add(code);
+    const ordered = serviceArea.regions.map((region) => region.code).filter((c) => selected.has(c));
+    set("serviceStates", ordered.join(","));
   }
 
   function clearFoundationErrors() {
@@ -342,14 +358,109 @@ export function QuoteForm() {
   );
 
   const isBusiness = values.customerType !== "" && values.customerType !== "Homeowner";
+  const isDealer = values.inquiryType === INQUIRY_DEALER;
+  const selectedStates = values.serviceStates.split(",").filter(Boolean);
+
+  const smsConsent = (
+    <div className="flex items-start gap-3 text-sm leading-relaxed text-ink">
+      <input
+        id={fid("smsConsent")}
+        type="checkbox"
+        name="smsConsent"
+        checked={values.smsConsent}
+        onChange={(e) => set("smsConsent", e.target.checked)}
+        className="mt-1 h-5 w-5 shrink-0 rounded accent-brick"
+      />
+      <p>
+        <label htmlFor={fid("smsConsent")}>{quoteForm.smsConsentLabel}</label>{" "}
+        <Link href="/privacy" className="font-bold text-navy-900 underline decoration-brick decoration-2 underline-offset-2">
+          Privacy
+        </Link>
+      </p>
+    </div>
+  );
+
+  const audienceOption = (kind: InquiryType, label: string) => {
+    const selected = values.inquiryType === kind;
+    return (
+      <label
+        key={kind}
+        className={`flex min-h-14 cursor-pointer items-center justify-center rounded-lg border-2 px-3 py-2 text-center font-display text-sm font-extrabold uppercase italic leading-tight tracking-wide has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brick sm:text-base ${
+          selected ? "border-navy-900 bg-navy-900 text-cream-50 shadow-retro-sm" : "border-navy-900/40 bg-white text-navy-900"
+        }`}
+      >
+        <input type="radio" name="inquiryType" value={kind} checked={selected} onChange={() => setInquiry(kind)} className="sr-only" />
+        {label}
+      </label>
+    );
+  };
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="rounded-xl border-2 border-navy-900 bg-cream-50 p-6 shadow-[6px_6px_0_0_var(--color-brick)] sm:p-8" aria-describedby={fid("intro")}>
+      <fieldset className="mb-6">
+        <legend className="sr-only">{quoteForm.audience.legend}</legend>
+        <div className="grid grid-cols-2 gap-2">
+          {audienceOption(INQUIRY_DEALER, quoteForm.audience.dealer)}
+          {audienceOption("homeowner", quoteForm.audience.homeowner)}
+        </div>
+      </fieldset>
       <p id={fid("intro")} className="mb-6 text-ink">
-        {quoteForm.intro} <span className="text-sm">Fields marked <span className="text-red-700">*</span> are required.</span>
+        {isDealer ? quoteForm.dealerIntro : quoteForm.intro} <span className="text-sm">Fields marked <span className="text-red-700">*</span> are required.</span>
       </p>
 
-      <div className="grid gap-8">
+      <div>
+        {isDealer ? (
+          <div className="grid gap-5">
+            {field("name", "Name", { autoComplete: "name" })}
+            {field("company", "Company", { autoComplete: "organization" })}
+            <div className="grid gap-5 sm:grid-cols-2">
+              {field("phone", "Phone", { type: "tel", autoComplete: "tel", inputMode: "tel", placeholder: "Your phone number" })}
+              {field("email", "Email", { type: "email", autoComplete: "email", inputMode: "email" })}
+            </div>
+            <fieldset aria-describedby={errors.serviceStates ? fid("serviceStates-err") : undefined}>
+              <legend className="text-sm font-bold text-navy-900">
+                State(s) / area <Req />
+              </legend>
+              <p className="mt-0.5 text-sm text-ink">Choose every state you need setup in.</p>
+              <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                {serviceArea.regions.map((region) => (
+                  <label key={region.code} className={pillCls}>
+                    <input
+                      type="checkbox"
+                      name="serviceStates"
+                      value={region.code}
+                      checked={selectedStates.includes(region.code)}
+                      onChange={() => toggleServiceState(region.code)}
+                      className="h-4 w-4 shrink-0 accent-brick"
+                    />
+                    {region.name}
+                  </label>
+                ))}
+              </div>
+              {errorText("serviceStates")}
+            </fieldset>
+            {field("area", "Cities or area", { placeholder: "Cities or the part of the state" }, true)}
+            {field("homesPerMonth", "Approximate homes per month", { type: "number", min: 1, max: 999, inputMode: "numeric" }, true)}
+            {radios("homeType", "Home type", quoteForm.dealerHomeType, { optional: true, cols: "grid-cols-3" })}
+            <div>
+              <label htmlFor={fid("notes")} className="block text-sm font-bold text-navy-900">
+                Notes <Opt />
+              </label>
+              <textarea
+                id={fid("notes")}
+                name="notes"
+                rows={4}
+                maxLength={1200}
+                className={inputCls}
+                placeholder="Delivery cadence, lot counts, or anything else we should know."
+                value={values.notes}
+                onChange={(e) => set("notes", e.target.value)}
+              />
+            </div>
+            {smsConsent}
+          </div>
+        ) : (
+          <div className="grid gap-8">
         {group(
           t.contact,
           1,
@@ -547,11 +658,10 @@ export function QuoteForm() {
                 onChange={(e) => set("notes", e.target.value)}
               />
             </div>
-            <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-ink">
-              <input type="checkbox" name="smsConsent" checked={values.smsConsent} onChange={(e) => set("smsConsent", e.target.checked)} className="mt-1 h-5 w-5 shrink-0 rounded accent-brick" />
-              <span>{quoteForm.smsConsentLabel}</span>
-            </label>
+            {smsConsent}
           </>,
+        )}
+          </div>
         )}
 
         {/* Honeypot: hidden from people and screen readers; bots tend to fill it. */}

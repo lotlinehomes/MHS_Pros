@@ -39,7 +39,7 @@
 }
 
 html {
-  scroll-padding-top: 6rem; /* keeps anchored sections clear of the sticky header */
+  scroll-padding-top: 11rem; /* keeps anchored sections clear of the sticky header */
   -webkit-text-size-adjust: 100%;
 }
 

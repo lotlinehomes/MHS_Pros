@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import {
   business,
   disclosure,
@@ -27,25 +28,41 @@ import { QuoteForm } from "@/components/QuoteForm";
 import { CallButton, Container, QuoteButton, QUOTE_ANCHOR, Section, SectionHeading, StarRule } from "@/components/ui";
 
 const card = "rounded-xl border-2 border-navy-900 bg-cream-50";
+const headerCtaClass =
+  "inline-flex min-h-11 items-center rounded-lg border-2 border-navy-900 bg-brick px-4 font-display text-sm font-extrabold uppercase italic tracking-wide text-cream-50 shadow-retro-sm transition hover:bg-brick-dark sm:text-base";
+const mobileQuoteClass =
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border-2 border-navy-900 bg-brick font-display font-extrabold uppercase italic text-cream-50 shadow-retro-sm";
+
+function HeaderLogo() {
+  return (
+    <Image
+      src={business.logo.src}
+      alt={business.logo.alt}
+      width={business.logo.width}
+      height={business.logo.height}
+      priority
+      sizes="(min-width: 1024px) 227px, 160px"
+      className="h-24 w-auto max-w-[46vw] sm:max-w-none lg:h-36"
+    />
+  );
+}
 
 /* ------------------------------------------------------------------ Header */
-export function SiteHeader() {
+export function SiteHeader({ home = false }: { home?: boolean }) {
   return (
     <header className="sticky top-0 z-40 border-b-4 border-navy-900 bg-cream-50/95 backdrop-blur supports-[backdrop-filter]:bg-cream-50/90">
       <div className="h-1.5 bg-brick" aria-hidden="true" />
-      <Container className="flex h-20 items-center justify-between gap-3">
-        <a href="#top" className="shrink-0" aria-label={`${business.name} — back to top`}>
-          <Image
-            src={business.logo.src}
-            alt={business.logo.alt}
-            width={business.logo.width}
-            height={business.logo.height}
-            priority
-            sizes="(min-width: 640px) 101px, 88px"
-            className="h-14 w-auto sm:h-16"
-          />
-        </a>
-        <div className="flex items-center gap-2 sm:gap-5">
+      <Container className="flex items-center justify-between gap-3 py-2 sm:py-2.5">
+        {home ? (
+          <a href="#top" className="min-w-0 shrink" aria-label={`${business.name} — back to top`}>
+            <HeaderLogo />
+          </a>
+        ) : (
+          <Link href="/" className="min-w-0 shrink" aria-label={`${business.name} — home`}>
+            <HeaderLogo />
+          </Link>
+        )}
+        <div className="flex shrink-0 items-center gap-2 sm:gap-5">
           <a
             href={business.phoneHref}
             className="hidden min-h-11 items-center gap-2 rounded-lg px-2 font-display text-lg font-extrabold text-navy-900 hover:text-brick min-[340px]:inline-flex"
@@ -54,12 +71,15 @@ export function SiteHeader() {
             <Icon name="phone" className="h-5 w-5" />
             <span className="hidden sm:inline">{business.phoneDisplay}</span>
           </a>
-          <a
-            href={QUOTE_ANCHOR}
-            className="inline-flex min-h-11 items-center rounded-lg border-2 border-navy-900 bg-brick px-4 font-display text-sm font-extrabold uppercase italic tracking-wide text-cream-50 shadow-retro-sm transition hover:bg-brick-dark sm:text-base"
-          >
-            {header.ctaLabel}
-          </a>
+          {home ? (
+            <a href={QUOTE_ANCHOR} className={headerCtaClass}>
+              {header.ctaLabel}
+            </a>
+          ) : (
+            <Link href="/#quote" className={headerCtaClass}>
+              {header.ctaLabel}
+            </Link>
+          )}
         </div>
       </Container>
     </header>
@@ -71,35 +91,20 @@ export function Hero() {
   const t = hero.trust;
   const trustItems = [
     { icon: "shield" as const, top: t.licensedLabel, bottom: t.licensedSub },
-    { icon: "clock" as const, top: t.yearsLabel, bottom: t.yearsSub },
+    { icon: "badge" as const, top: t.dealersLabel, bottom: t.dealersSub },
     { icon: "home" as const, top: t.homesLabel, bottom: t.homesSub },
   ];
   return (
     <section id="top" aria-labelledby="hero-heading" className="relative overflow-hidden">
-      <Container className="relative grid items-center gap-12 pb-12 pt-10 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pb-16 lg:pt-20">
+      <Container className="relative grid items-start gap-12 pb-16 pt-14 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pb-14 lg:pt-24">
         <div className="min-w-0">
-          <p className="font-display text-[13px] font-extrabold uppercase italic tracking-[0.1em] text-navy-900 sm:text-base sm:tracking-[0.12em]">
-            {hero.eyebrow.split("★").map((part, i, arr) => (
-              <span key={i}>
-                <span className="whitespace-nowrap">
-                  {part.trim()}
-                  {i < arr.length - 1 && (
-                    <span className="ml-2 text-brick" aria-hidden="true">
-                      ★
-                    </span>
-                  )}
-                </span>
-                {i < arr.length - 1 && " "}
-              </span>
-            ))}
-          </p>
-          <h1 id="hero-heading" className="mt-4">
+          <h1 id="hero-heading">
             <span className="block font-display text-4xl font-black leading-[1.05] tracking-tight text-navy-900 text-balance sm:text-5xl lg:text-6xl">
               {hero.headline}
             </span>
             <span className="mt-2 block font-script text-4xl leading-tight text-brick sm:text-5xl lg:text-[3.6rem]">{hero.headlineAccent}</span>
           </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">{hero.subhead}</p>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">{hero.subhead}</p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
             <QuoteButton size="lg">{hero.primaryCta}</QuoteButton>
             <CallButton label={`${hero.secondaryCtaPrefix} ${business.phoneDisplay}`} className="text-lg" />
@@ -152,16 +157,16 @@ export function LogoBar() {
           {logoBar.heading}
           <span aria-hidden="true" className="ml-2 text-brick">★</span>
         </h2>
-        <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-8 lg:flex-nowrap lg:gap-x-8" data-reveal>
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4" data-reveal>
           {logoBar.logos.map((logo) => (
-            <li key={logo.src} className="flex h-16 w-[46%] items-center justify-center sm:w-[30%] lg:h-[4.5rem] lg:w-auto lg:flex-1">
+            <li key={logo.src} className="flex h-24 items-center justify-center rounded-xl border-2 border-navy-900 bg-white p-3 shadow-retro-sm sm:h-28 sm:p-4">
               <Image
                 src={logo.src}
                 alt={logo.alt}
                 width={logo.width}
                 height={logo.height}
-                sizes="(min-width: 1024px) 200px, 46vw"
-                className="h-12 w-auto max-w-full object-contain sm:h-14"
+                sizes="(min-width: 1024px) 180px, 40vw"
+                className="max-h-16 w-auto max-w-full object-contain sm:max-h-[4.5rem]"
               />
             </li>
           ))}
@@ -222,7 +227,7 @@ export function ProblemSolution() {
             ))}
           </ul>
           <div className="mt-8">
-            <QuoteButton tone="dark">Get a Quote</QuoteButton>
+            <QuoteButton tone="dark">Get a setup quote</QuoteButton>
           </div>
         </div>
       </div>
@@ -264,7 +269,7 @@ export function TestimonialsFeatured() {
         heading={testimonialsSection.featuredHeading}
         intro={testimonialsSection.featuredIntro}
       />
-      <ul className="grid gap-7 md:grid-cols-3">
+      <ul className={`grid gap-7 ${testimonialsFeatured.length > 2 ? "md:grid-cols-3" : "mx-auto max-w-4xl md:grid-cols-2"}`}>
         {testimonialsFeatured.map((t) => (
           <li key={t.name} data-reveal>
             <TestimonialCard t={t} />
@@ -486,7 +491,13 @@ export function Faq() {
 
 /* ----------------------------------------------------- Final CTA + quote form */
 export function QuoteSection() {
-  const side = testimonialsFeatured.slice(0, 3);
+  const hq = serviceArea.headquarters;
+  const hqPlace = hq ? hq.locality.replace(/\s+\d{5}(?:-\d{4})?$/, "") : "";
+  const trustPoints = [
+    "Scope: set, trim-out, decks, and skirting",
+    serviceArea.regions.length > 0 ? `${serviceArea.regions.length}-state service area: ${serviceArea.regions.map((r) => r.name).join(", ")}` : "",
+    hqPlace ? `Headquarters in ${hqPlace}` : "",
+  ].filter(Boolean);
   return (
     <section id="quote" aria-labelledby="quote-heading" className="border-t-4 border-navy-900 bg-navy-900 py-16 sm:py-20 lg:py-24">
       <Container>
@@ -503,16 +514,11 @@ export function QuoteSection() {
             <h3 id="quote-side-heading" className="font-display text-xl font-extrabold italic text-cream-50">
               {quoteForm.sideHeading}
             </h3>
-            <ul className="mt-5 space-y-4">
-              {side.map((t) => (
-                <li key={t.name} className="rounded-xl border-2 border-cream/20 bg-navy-800 p-5">
-                  {typeof t.rating === "number" && <Stars rating={t.rating} tone="dark" className="h-4 w-4" />}
-                  <blockquote className={typeof t.rating === "number" ? "mt-3 text-cream-200" : "text-cream-200"}>
-                    <p>&ldquo;{t.quote}&rdquo;</p>
-                  </blockquote>
-                  <p className="mt-3 text-sm font-semibold text-cream-50">
-                    {t.name} <span className="font-normal text-cream-300">· {t.role}</span>
-                  </p>
+            <ul className="mt-5 space-y-3">
+              {trustPoints.map((point) => (
+                <li key={point} className="flex gap-3 rounded-xl border-2 border-cream/20 bg-navy-800 p-4 text-cream-200">
+                  <Icon name="check" className="mt-0.5 h-5 w-5 shrink-0 text-brick" />
+                  <span>{point}</span>
                 </li>
               ))}
             </ul>
@@ -522,9 +528,9 @@ export function QuoteSection() {
                 <Icon name="phone" className="h-5 w-5" />
                 {business.phoneDisplay}
               </a>
-              <a href={QUOTE_ANCHOR} className="mt-3 inline-flex items-center gap-2 font-display text-base font-extrabold uppercase italic text-cream-50 underline decoration-brick decoration-4 underline-offset-4 hover:text-cream-300">
+                <Link href="/#quote" className="mt-3 inline-flex items-center gap-2 font-display text-base font-extrabold uppercase italic text-cream-50 underline decoration-brick decoration-4 underline-offset-4 hover:text-cream-300">
                 Submit a quote request
-              </a>
+              </Link>
               {business.hours ? <p className="mt-3 text-sm">{business.hours}</p> : null}
             </div>
           </aside>
@@ -560,9 +566,9 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
-                <a href={QUOTE_ANCHOR} className="inline-flex items-center gap-2 font-display font-extrabold uppercase italic text-cream-50 underline decoration-brick decoration-2 underline-offset-4 hover:text-cream-200">
+                <Link href="/#quote" className="inline-flex items-center gap-2 font-display font-extrabold uppercase italic text-cream-50 underline decoration-brick decoration-2 underline-offset-4 hover:text-cream-200">
                   Submit a quote request
-                </a>
+                </Link>
               </li>
               <li>
                 <a href={`mailto:${business.email}`} className="inline-flex items-center gap-2 break-words hover:text-cream-50">
@@ -600,9 +606,9 @@ export function SiteFooter() {
                   <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
                     {footer.links.map((l) => (
                       <li key={l.label}>
-                        <a href={l.href} className="underline-offset-4 hover:text-cream-50 hover:underline">
+                        <Link href={l.href} className="underline-offset-4 hover:text-cream-50 hover:underline">
                           {l.label}
-                        </a>
+                        </Link>
                       </li>
                     ))}
                   </ul>
@@ -626,7 +632,7 @@ export function SiteFooter() {
 }
 
 /* ------------------------------------------------------ Mobile bottom bar */
-export function MobileCtaBar() {
+export function MobileCtaBar({ quoteHref = QUOTE_ANCHOR }: { quoteHref?: string }) {
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t-4 border-navy-900 bg-cream-50/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
       <div className="grid grid-cols-2 gap-3">
@@ -636,12 +642,15 @@ export function MobileCtaBar() {
         >
           <Icon name="phone" className="h-5 w-5" /> Call
         </a>
-        <a
-          href={QUOTE_ANCHOR}
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border-2 border-navy-900 bg-brick font-display font-extrabold uppercase italic text-cream-50 shadow-retro-sm"
-        >
-          Get a Quote
-        </a>
+        {quoteHref.startsWith("/") ? (
+          <Link href={quoteHref} className={mobileQuoteClass}>
+            Get a Quote
+          </Link>
+        ) : (
+          <a href={quoteHref} className={mobileQuoteClass}>
+            Get a Quote
+          </a>
+        )}
       </div>
     </div>
   );
