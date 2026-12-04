@@ -98,22 +98,7 @@ export function Hero() {
     <section id="top" aria-labelledby="hero-heading" className="relative overflow-hidden">
       <Container className="relative grid items-center gap-12 pb-12 pt-10 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pb-16 lg:pt-20">
         <div className="min-w-0">
-          <p className="font-display text-[13px] font-extrabold uppercase italic tracking-[0.1em] text-navy-900 sm:text-base sm:tracking-[0.12em]">
-            {hero.eyebrow.split("★").map((part, i, arr) => (
-              <span key={i}>
-                <span className="whitespace-nowrap">
-                  {part.trim()}
-                  {i < arr.length - 1 && (
-                    <span className="ml-2 text-brick" aria-hidden="true">
-                      ★
-                    </span>
-                  )}
-                </span>
-                {i < arr.length - 1 && " "}
-              </span>
-            ))}
-          </p>
-          <h1 id="hero-heading" className="mt-4">
+          <h1 id="hero-heading">
             <span className="block font-display text-4xl font-black leading-[1.05] tracking-tight text-navy-900 text-balance sm:text-5xl lg:text-6xl">
               {hero.headline}
             </span>

@@ -9,9 +9,9 @@ Built with **Next.js (App Router) + TypeScript + Tailwind CSS**. Runtime depende
 ## Operating model & compliance (read before editing copy)
 
 - **Mobile Home Setup Pros (MHSP)** handles all the front end: marketing, customer support, quoting, and onboarding. It handles quote requests, scoping, site-readiness coordination, and assigns a project coordinator.
-- **Our fulfillment partner** is a licensed manufactured-home setup contractor. Its licensed crews perform all physical installation and field work. The partner is not named on the site.
+- **Our licensed installation team** is a licensed manufactured-home setup contractor. The team performs all physical installation and field work. Public copy says "our licensed installation team".
 
-**Rule:** MHSP must never claim to hold an installer license in its own name or to perform licensed installation itself. Don't write "we install", "our crews set", or "licensed & insured" about MHSP. Attribute licensing and field work to "our licensed fulfillment partner". The plain-English `disclosure` lives in `content/site.ts` and is shown in the footer. `fulfillment.licenseLine` is shown there only after a real license line is filled in.
+**Rule:** MHSP must never claim to hold an installer license in its own name or to perform licensed installation itself. Don't write "we install", "our crews set", or "licensed & insured" about MHSP. Attribute licensing and field work to "our licensed installation team". The plain-English `disclosure` lives in `content/site.ts` and is shown in the footer. `fulfillment.licenseLine` is shown there only after a real license line is filled in.
 
 > ⚖️ Have counsel confirm whether your state(s) require ads for installation work to name the licensed contractor and show its license number. If they do, add it to `fulfillment.licenseLine`.
 
@@ -150,7 +150,7 @@ Nothing to configure. The site sends straight to LotStack's public quote-request
 - **Kill switch.** Set `LOTSTACK_DISABLED=1` in Vercel to stop sending; leads are then only logged.
 
 ### Prices
-Prices are edited in **LotStack → Set-Up → Pricebook**, not here. As of Nov 13, the default prices match the **high end** of the fulfillment partner's Nov 9 turnkey price list. The team adjusts each draft quote down after the site visit as needed.
+Prices are edited in **LotStack → Set-Up → Pricebook**, not here. As of Nov 13, the default prices match the **high end** of the installation team's Nov 9 turnkey price list. The team adjusts each draft quote down after the site visit as needed.
 
 ### Still to do
 - Have the texting-consent wording (`quoteForm.smsConsentLabel`) reviewed for your SMS provider and TCPA before sending texts.

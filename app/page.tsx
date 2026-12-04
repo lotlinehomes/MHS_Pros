@@ -28,7 +28,7 @@ function jsonLd() {
   // and shown on the page, or Google may penalize it.
   // Compliance: MHSP is described as the marketing / quoting / customer-support business (generic
   // LocalBusiness), NOT a construction or installation contractor. Services are offered (sold) by MHSP;
-  // the disclosure in the description states that a licensed partner performs the installation.
+  // the disclosure in the description states that our licensed installation team performs the installation.
   const data = [
     {
       "@context": "https://schema.org",
@@ -61,7 +61,7 @@ function jsonLd() {
       knowsAbout: ["Manufactured home setup quotes", "Project coordination", "Customer onboarding"],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Manufactured home setup services (installed by our licensed fulfillment partner)",
+        name: "Manufactured home setup services (installed by our licensed installation team)",
         itemListElement: services.map((s) => ({
           "@type": "Offer",
           offeredBy: { "@id": `${url}/#business` },

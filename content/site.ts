@@ -15,10 +15,11 @@
  *  - COMPLIANCE: Mobile Home Setup Pros (MHSP) is the marketing, quoting, and
  *    customer-coordination front end. It does NOT hold an installer license and
  *    does NOT perform installation. All licensed manufactured-home setup and
- *    field work is performed by our licensed fulfillment partner (a licensed
+ *    field work is performed by our licensed installation team (a licensed
  *    setup contractor — see `fulfillment` below). Keep every word on the site
  *    consistent with that —
  *    never write "we install / our crews set" as if MHSP does the work.
+ *    Say "our licensed installation team", not "fulfillment partner" or "installation partner".
  *
  *  Search this file for "PLACEHOLDER" to find everything that still needs
  *  real content.
@@ -68,7 +69,8 @@ export const business = {
 };
 
 // ---------------------------------------------------------------------------
-// Fulfillment partner — the licensed setup contractor (not named on the site)
+// Licensed installation team — the licensed setup contractor.
+// Public copy says "our licensed installation team", not "fulfillment partner".
 // ---------------------------------------------------------------------------
 export const fulfillment = {
   // No license number is published yet. Leave blank so the footer does not show a stand-in line.
@@ -78,7 +80,7 @@ export const fulfillment = {
 
 /** Plain-English disclosure. Shown in the footer. */
 export const disclosure =
-  "Mobile Home Setup Pros handles marketing, quoting, and customer support. All licensed manufactured-home installation work is performed by our fulfillment partner, a licensed setup contractor.";
+  "Mobile Home Setup Pros handles marketing, quoting, and customer support. All licensed manufactured-home installation work is performed by our licensed installation team, a licensed setup contractor.";
 
 // ---------------------------------------------------------------------------
 // SEO (title, description, Open Graph, JSON-LD all read from here)
@@ -86,7 +88,7 @@ export const disclosure =
 export const seo = {
   title: "Mobile Home Setup Pros | Manufactured & Mobile Home Setup Quotes",
   description:
-    "Manufactured and mobile home setup quotes with a dedicated project coordinator, for dealers, developers, investors, and homeowners. Licensed installation (blocking, leveling, anchoring, marriage lines) is performed by our licensed fulfillment partner.",
+    "Manufactured and mobile home setup quotes with a dedicated project coordinator, for dealers, developers, investors, and homeowners. Licensed installation (blocking, leveling, anchoring, marriage lines) is performed by our licensed installation team.",
   // The official site address. Used for the canonical URL, share previews, sitemap, and Google's business data.
   // (Setting the NEXT_PUBLIC_SITE_URL env var in Vercel overrides this.)
   siteUrl: "https://mobilehomesetuppros.com",
@@ -111,13 +113,12 @@ export const header = {
 // Hero
 // ---------------------------------------------------------------------------
 export const hero = {
-  eyebrow: "Quoting ★ Coordination ★ Licensed Partner Installs",
   // Headline renders in two parts: bold slab line, then a red script line underneath.
-  // PLACEHOLDER — confirm whose experience the "40 years" refers to (MHSP team vs. partner crews).
+  // PLACEHOLDER — confirm whose experience the "40 years" refers to (MHSP vs. the installation team).
   headline: "40 years of combined setup experience.",
   headlineAccent: "Level, anchored & inspection-ready.",
   subhead:
-    "One point of contact from quote to final walkthrough. We scope the job and coordinate your site — the setup itself is performed by the crews of our fulfillment partner, a licensed setup contractor.",
+    "One point of contact from quote to final walkthrough. We scope the job and coordinate your site — the setup itself is performed by our licensed installation team, a licensed setup contractor.",
   primaryCta: "Get a setup quote",
   secondaryCtaPrefix: "Call",
   image: {
@@ -127,8 +128,8 @@ export const hero = {
     height: 1086,
   } satisfies ImageRef,
   trust: {
-    licensedLabel: "Licensed partner installs",
-    licensedSub: "By our licensed fulfillment partner", // PLACEHOLDER — legal: may need partner name + license #
+    licensedLabel: "Licensed team installs",
+    licensedSub: "By our licensed installation team", // PLACEHOLDER — legal: may need the contractor name + license #
     // The "40 years" line lives once, in the headline. This chip uses the dealer work already described in the FAQ.
     dealersLabel: "Dealers & developers",
     dealersSub: "Recurring and multi-lot projects",
@@ -181,9 +182,9 @@ export const problemSolution = {
   ],
   solutionsHeading: "How we prevent it",
   solutions: [
-    "Every set is performed by our fulfillment partner's licensed crews to the manufacturer's installation manual and your local code — every pier, every anchor.",
+    "Every set is performed by our licensed installation team to the manufacturer's installation manual and your local code — every pier, every anchor.",
     "We coordinate a site-readiness check before the home moves, so the pad, access, and materials are ready on day one.",
-    "Laser-level blocking by the licensed setup crew, then a re-check after the marriage line is sealed.",
+    "Laser-level blocking by our licensed installation team, then a re-check after the marriage line is sealed.",
     "Your project coordinator delivers photo documentation and runs the punch list at walkthrough, so the inspector sees the work.",
   ],
 };
@@ -201,13 +202,13 @@ export type Testimonial = {
   photo?: ImageRef;
 };
 
-// Verbatim Google reviews of the licensed installation partner, Shark Management Group LLC
+// Verbatim Google reviews of our licensed installation team, Shark Management Group LLC
 // (730 Main St #275, North Myrtle Beach, SC 29582). Do not paraphrase.
 export const testimonialsSection = {
   featuredEyebrow: "Verified Google reviews",
-  featuredHeading: "Reviews of our licensed installation partner.",
+  featuredHeading: "Reviews of our licensed installation team.",
   featuredIntro:
-    "These are verified Google reviews of Shark Management Group LLC, the licensed setup contractor that performs the installation.",
+    "These are verified Google reviews of Shark Management Group LLC, our licensed installation team.",
   wallEyebrow: "More reviews",
   wallHeading: "Job after job, the same story.",
 };
@@ -226,9 +227,12 @@ export const testimonialsFeatured: Testimonial[] = [
   },
 ];
 
-// Not shown. Kevin P.'s Google review is about transporting a tiny house on wheels, which is not a HUD home setup.
-// Verbatim text, kept so it is not rewritten or replaced:
-// "Used them for transporting a tiny house on wheels. I received excellent service and they were professional and precise."
+// Not shown. Checked Google Maps for Shark Management Group LLC (730 Main St #275, North Myrtle Beach)
+// and https://reviews.birdeye.com/shark-management-group-llc-167560524205019 on Dec 4, 2026.
+// The other public reviews are not manufactured or mobile home setup:
+// Kevin P. — tiny house: "Used them for transporting a tiny house on wheels. I received excellent service and they were professional and precise."
+// Michelle Bunnell — 5th wheel RV: "Awesome husband wife team Transported our 5th Wheel RV help level and setup. Fun and experienced will use again when we venture on to TN."
+// Kyle S — boat: "Recently used Shark Management to transport a boat. Communication was great all the way through. Wouldn’t hesitate to use the service again!"
 
 // No second review wall until there are real Mobile Home Setup Pros reviews to add.
 export const testimonialsWall: Testimonial[] = [];
@@ -239,12 +243,12 @@ export const testimonialsWall: Testimonial[] = [];
 export const servicesSection = {
   eyebrow: "Services",
   heading: "Everything it takes to set a home right.",
-  intro: "One point of contact from quote to trim-out. We scope and coordinate; the licensed work is performed by our fulfillment partner.",
-  note: "Installation and on-site work listed above is performed by our licensed fulfillment partner. Mobile Home Setup Pros provides quoting, scheduling, and project coordination.",
+  intro: "One point of contact from quote to trim-out. We scope and coordinate; the licensed work is performed by our licensed installation team.",
+  note: "Installation and on-site work listed above is performed by our licensed installation team. Mobile Home Setup Pros provides quoting, scheduling, and project coordination.",
 };
 
 export const services: { icon: IconName; title: string; body: string }[] = [
-  { icon: "home", title: "Single & multi-section setup", body: "Singlewides, doublewides, and triples set by licensed crews to the manufacturer's manual and local code." },
+  { icon: "home", title: "Single & multi-section setup", body: "Singlewides, doublewides, and triples set by our licensed installation team to the manufacturer's manual and local code." },
   { icon: "level", title: "Blocking & leveling", body: "Laser-leveled blocking with proper pier spacing so the home stays square for decades." },
   { icon: "anchor", title: "Piers, anchors & tie-downs", body: "Engineered piers, ground anchors, and straps rated for your soil and wind zone." },
   { icon: "link", title: "Marriage line", body: "Halves joined, fastened, and sealed — roof, floor, and walls — so it's tight and weatherproof." },
@@ -260,13 +264,13 @@ export const services: { icon: IconName; title: string; body: string }[] = [
 export const processSteps = {
   eyebrow: "How it works",
   heading: "From quote to keys in five steps.",
-  // `by` shows who handles each step ("Licensed crew" = our fulfillment partner's licensed setup crew).
+  // `by` shows who handles each step ("Installation team" = our licensed installation team).
   steps: [
     { title: "Request a quote", by: "Your coordinator", body: "Tell us about the home and the site. We reply within one business day and assign your project coordinator." },
     { title: "Site check", by: "Your coordinator", body: "Your coordinator confirms the pad, access, and permit requirements with you before the home ships." },
-    { title: "Set & level", by: "Licensed crew", body: "The licensed setup crew places, blocks, levels, and anchors the home. Multi-sections are married and sealed." },
-    { title: "Finish work", by: "Licensed crew", body: "Skirting, steps, and trim-out by the field crew, while your coordinator keeps utilities and the schedule on track." },
-    { title: "Final walkthrough", by: "Coordinator + crew", body: "Your coordinator and the crew lead walk it with you, close the punch list, and hand over photos for the inspector." },
+    { title: "Set & level", by: "Installation team", body: "Our licensed installation team places, blocks, levels, and anchors the home. Multi-sections are married and sealed." },
+    { title: "Finish work", by: "Installation team", body: "Skirting, steps, and trim-out by our licensed installation team, while your coordinator keeps utilities and the schedule on track." },
+    { title: "Final walkthrough", by: "Coordinator + team", body: "Your coordinator and the team lead walk it with you, close the punch list, and hand over photos for the inspector." },
   ],
 };
 
@@ -277,7 +281,7 @@ export const processSteps = {
 export const gallery = {
   eyebrow: "Recent work",
   heading: "Recent setups.",
-  intro: "Projects coordinated by Mobile Home Setup Pros and installed by the licensed crews of our fulfillment partner.",
+  intro: "Projects coordinated by Mobile Home Setup Pros and installed by our licensed installation team.",
   items: [
     { src: "/images/work/01-finished-charcoal-white-gravel-drive.webp", alt: "Finished charcoal and white manufactured home with block skirting, wood entry steps and a gravel driveway", caption: "Finished: skirted, stepped & gravel drive", width: 1448, height: 1086 },
     { src: "/images/work/02-finished-blue-white-skirted-steps.webp", alt: "Blue and white manufactured home with block skirting and new wood steps on a cleared lot", caption: "Turnkey: set, skirted & stepped", width: 1448, height: 1086 },
@@ -343,13 +347,13 @@ export const faq = {
   items: [
     { q: "How much does a mobile home setup cost?", a: "It depends on the number of sections, site conditions, distance, and what's included (skirting, steps, trim-out). Most single-section setups and multi-section setups are quoted as a flat price after we know the home and the site. Send us the details and we'll give you a real number, not a range." }, // PLACEHOLDER — add real pricing guidance if you want
     { q: "How long does a setup take?", a: "A typical single-section set is done in 1–2 days. Multi-sections usually take 2–4 days depending on the marriage line, weather, and finish work. We'll give you a schedule with your quote." }, // PLACEHOLDER — confirm timelines
-    { q: "Who actually installs my home?", a: "Our fulfillment partner, a licensed manufactured-home setup contractor. Their licensed crews do the physical installation, blocking, leveling, anchoring, marriage-line, and other on-site work. Mobile Home Setup Pros handles your quote, onboarding, scheduling, and customer support, and assigns a project coordinator who stays your single point of contact." },
-    { q: "Do you handle permits and inspections?", a: "Installations are performed by our fulfillment partner's licensed crews to code and the manufacturer's installation manual, and your coordinator will work with your inspector. Permit requirements vary by county — we'll tell you what's needed and help line up permits with the licensed installer where allowed." },
+    { q: "Who actually installs my home?", a: "Our licensed installation team, a licensed manufactured-home setup contractor. The team does the physical installation, blocking, leveling, anchoring, marriage-line, and other on-site work. Mobile Home Setup Pros handles your quote, onboarding, scheduling, and customer support, and assigns a project coordinator who stays your single point of contact." },
+    { q: "Do you handle permits and inspections?", a: "Installations are performed by our licensed installation team to code and the manufacturer's installation manual, and your coordinator will work with your inspector. Permit requirements vary by county — we'll tell you what's needed and help line up permits with our licensed installation team where allowed." },
     { q: "What's included in a standard setup?", a: "Placement, blocking and leveling, piers, anchors and tie-downs, and (for multi-sections) the marriage line. Skirting, steps/decks, trim-out, and utility coordination can be added — your quote spells out exactly what's in and what's not." },
-    { q: "Can you handle multi-section homes?", a: "Yes — doublewides, triples, and larger. Our fulfillment partner's licensed crews join and seal the marriage line, one of the most important parts of the job and where experience shows." },
+    { q: "Can you handle multi-section homes?", a: "Yes — doublewides, triples, and larger. Our licensed installation team joins and seals the marriage line, one of the most important parts of the job and where experience shows." },
     { q: "How far will you travel?", a: "Ask with your quote request. For multi-home projects we regularly travel farther, and travel may be added to the quote." },
     { q: "Do you work with dealers and developers on volume?", a: "Yes. We work with dealers, land developers, and investors on recurring and multi-lot projects, with scheduling built around your delivery dates." },
-    { q: "Can you fix a home someone else set?", a: "Often, yes. Re-leveling, re-anchoring, and marriage-line repairs can be quoted through us and are performed by our fulfillment partner's licensed crews. Send photos with your quote request and we'll tell you what we see." },
+    { q: "Can you fix a home someone else set?", a: "Often, yes. Re-leveling, re-anchoring, and marriage-line repairs can be quoted through us and are performed by our licensed installation team. Send photos with your quote request and we'll tell you what we see." },
   ],
 };
 
