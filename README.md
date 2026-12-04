@@ -1,6 +1,6 @@
 # Mobile Home Setup Pros — Marketing Site
 
-A single-page, funnel-style landing page with one job: **get visitors to request a setup quote.** Social proof is stacked all the way down the page, with a "Get a Quote" call to action every 2–3 sections.
+A single-page, funnel-style landing page with one job: **get visitors to request a setup quote.** Social proof is stacked down the page, with a short quote call to action in three places.
 
 Built with **Next.js (App Router) + TypeScript + Tailwind CSS**. Runtime dependencies are just `next`, `react`, and `react-dom`.
 
@@ -67,7 +67,7 @@ That one file controls everything on the page. You shouldn't need to touch any c
 | "Trusted by" partner logos                               | `logoBar.logos`                           |
 | The big numbers                                          | `stats`                                   |
 | Problems / how we prevent them                           | `problemSolution`                         |
-| 3 featured testimonials (also shown beside the form)     | `testimonialsFeatured`                    |
+| Featured testimonials (reviews section only)            | `testimonialsFeatured`                    |
 | Short-quote review wall                                  | `testimonialsWall`                        |
 | Service cards                                            | `services` (icons come from `components/Icon.tsx`) |
 | Process steps                                            | `processSteps`                            |

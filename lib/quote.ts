@@ -27,13 +27,25 @@ export const dataUrlBytes = (d: string) => {
   return Math.floor((b64.length * 3) / 4) - (b64.endsWith("==") ? 2 : b64.endsWith("=") ? 1 : 0);
 };
 
+export const INQUIRY_DEALER = "dealer";
+export const INQUIRY_HOMEOWNER = "homeowner";
+export type InquiryType = typeof INQUIRY_DEALER | typeof INQUIRY_HOMEOWNER;
+
 export type QuoteInput = {
+  /** "dealer" is the short dealer/developer path. "homeowner" is the full site quote. */
+  inquiryType: InquiryType;
   // Contact
   name: string;
   phone: string;
   email: string;
   customerType: string;
   company: string;
+  /** Dealer path: comma-separated 2-letter state codes. */
+  serviceStates: string;
+  /** Dealer path: optional cities or region. */
+  area: string;
+  /** Dealer path: optional approximate homes per month. */
+  homesPerMonth: string;
   // Property
   street: string;
   city: string;
@@ -93,11 +105,15 @@ export type QuoteInput = {
 export type QuoteErrors = Partial<Record<keyof QuoteInput, string>>;
 
 export const emptyQuote: QuoteInput = {
+  inquiryType: INQUIRY_HOMEOWNER,
   name: "",
   phone: "",
   email: "",
   customerType: "",
   company: "",
+  serviceStates: "",
+  area: "",
+  homesPerMonth: "",
   street: "",
   city: "",
   state: "",
@@ -151,15 +167,34 @@ const oneOfReason = (v: unknown): ConcreteReason => {
   return s === "drywall" || s === "customer" || s === "county_lender" ? s : null;
 };
 
+function inquiryTypeOf(v: unknown): InquiryType {
+  return v === INQUIRY_DEALER ? INQUIRY_DEALER : INQUIRY_HOMEOWNER;
+}
+
+/** Accept "NC, SC", "nc", or ["NC", "SC"] and keep only real state codes, in the order given. */
+function serviceStatesOf(v: unknown): string {
+  const parts = Array.isArray(v) ? v : str(v, 200).split(",");
+  const codes: string[] = [];
+  for (const part of parts) {
+    const code = str(part, 2).toUpperCase();
+    if (US_STATE_CODES.has(code) && !codes.includes(code)) codes.push(code);
+  }
+  return codes.join(",");
+}
+
 /** Coerce unknown JSON into a QuoteInput with trimmed, length-capped strings. */
 export function normalizeQuote(raw: unknown): QuoteInput {
   const r = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
   return {
+    inquiryType: inquiryTypeOf(r.inquiryType),
     name: str(r.name, 120),
     phone: str(r.phone, 40),
     email: str(r.email, 160).toLowerCase(),
     customerType: str(r.customerType, 40),
     company: str(r.company, 160),
+    serviceStates: serviceStatesOf(r.serviceStates),
+    area: str(r.area, 160),
+    homesPerMonth: str(r.homesPerMonth, 6),
     street: str(r.street, 200),
     city: str(r.city, 80),
     state: str(r.state, 2).toUpperCase(),
@@ -211,13 +246,33 @@ const oneOf = (v: string, list: readonly string[]) => list.includes(v);
 const optionalOneOf = (v: string, list: readonly string[]) => v === "" || list.includes(v);
 const isDate = (v: string) => /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v));
 
-export function validateQuote(q: QuoteInput): QuoteErrors {
-  const e: QuoteErrors = {};
-  // About you
+function contactErrors(q: QuoteInput, e: QuoteErrors) {
   if (q.name.length < 2) e.name = "Please enter your name.";
   const digits = q.phone.replace(/\D/g, "");
   if (digits.length < 10 || digits.length > 11) e.phone = "Please enter a 10-digit phone number.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(q.email)) e.email = "Please enter a valid email address.";
+}
+
+/** Short path for a dealer or developer asking about overflow capacity. */
+function validateDealer(q: QuoteInput): QuoteErrors {
+  const e: QuoteErrors = {};
+  contactErrors(q, e);
+  if (q.company.length < 2) e.company = "Please enter your company.";
+  const codes = q.serviceStates.split(",").filter(Boolean);
+  if (codes.length === 0) e.serviceStates = "Please choose at least one state.";
+  if (q.homesPerMonth) {
+    const n = Number(q.homesPerMonth);
+    if (!Number.isInteger(n) || n < 1 || n > 999) e.homesPerMonth = "Enter a number from 1 to 999, or leave blank.";
+  }
+  if (q.homeType && !oneOf(q.homeType, o.homeType)) e.homeType = "Please pick a home type.";
+  return e;
+}
+
+export function validateQuote(q: QuoteInput): QuoteErrors {
+  if (q.inquiryType === INQUIRY_DEALER) return validateDealer(q);
+  const e: QuoteErrors = {};
+  // About you
+  contactErrors(q, e);
   if (!oneOf(q.customerType, o.customerType)) e.customerType = "Please pick one.";
   // Property
   if (q.city.length < 2) e.city = "Please enter the property city.";

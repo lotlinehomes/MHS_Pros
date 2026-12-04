@@ -27,7 +27,8 @@
  *   LOTSTACK_DISABLED  set to "1" to stop sending (leads are then logged only).
  */
 import { quoteForm } from "@/content/site";
-import { concreteReasonPlain, drywallPlain, foundationPlain, type ConcreteReason, type DrywallAnswer, type FoundationChoice, type QuoteInput } from "@/lib/quote";
+import { concreteReasonPlain, drywallPlain, foundationPlain, INQUIRY_DEALER, INQUIRY_HOMEOWNER, type ConcreteReason, type DrywallAnswer, type FoundationChoice, type InquiryType, type QuoteInput } from "@/lib/quote";
+import { US_STATES } from "@/lib/us-states";
 
 const API_URL = () => process.env.LOTSTACK_API_URL || "https://lotstack.ai/api/setup/quote-requests";
 export const lotstackEnabled = () => process.env.LOTSTACK_DISABLED !== "1";
@@ -84,12 +85,18 @@ export type LotStackPayload = {
   homeWidth: string;
   timeframe: string;
   preferredDate: string;
-  /** yes | no | unsure */
-  drywall: DrywallAnswer;
-  /** dirt_pad_abs | concrete */
-  foundation: FoundationChoice;
-  /** drywall | customer | county_lender | null */
-  concreteReason: ConcreteReason;
+  /**
+   * Identifies a dealer/developer capacity inquiry vs a homeowner site quote.
+   * LotStack keeps the keys it already knows; this one is also written in `message`
+   * for dealer leads so the team still sees it if the extra field is dropped.
+   */
+  inquiryType: InquiryType;
+  /** yes | no | unsure. Omitted on a dealer inquiry, which does not ask. */
+  drywall?: DrywallAnswer;
+  /** dirt_pad_abs | concrete. Omitted on a dealer inquiry. */
+  foundation?: FoundationChoice;
+  /** drywall | customer | county_lender | null. Omitted on a dealer inquiry. */
+  concreteReason?: ConcreteReason;
   services: string[];
   needsHome: boolean;
   homeConsent: boolean;
@@ -101,9 +108,63 @@ export type LotStackPayload = {
 };
 
 const MESSAGE_MAX = 2000;
+const STATE_NAME = new Map(US_STATES);
+
+/**
+ * Dealer inquiries have no job site and no ZIP. LotStack requires one state plus either a ZIP
+ * or an address and a city. The states and area the dealer typed go in those fields, and the
+ * message says this is a capacity inquiry so they are not read as a street address. No ZIP is invented.
+ */
+function buildDealerRequest(q: QuoteInput): LotStackPayload {
+  const codes = q.serviceStates.split(",").filter(Boolean);
+  const names = codes.map((code) => STATE_NAME.get(code) ?? code);
+  const statesLine = names.join(", ");
+  const area = q.area.trim();
+  const where = [statesLine, area].filter(Boolean).join(" — ");
+  const homeLabel = quoteForm.dealerHomeType.find((choice) => choice.value === q.homeType)?.label ?? q.homeType;
+  const details: [string, string][] = [
+    ["Inquiry", "Dealer / developer"],
+    ["Company", q.company],
+    ["States / area", where],
+    ["Approximate homes per month", q.homesPerMonth],
+    ["Home type", homeLabel],
+    ["SMS consent", q.smsConsent ? "Yes" : "No"],
+  ];
+  const header = [
+    "Submitted via mobilehomesetuppros.com",
+    "Dealer / developer capacity inquiry (not a single-home site quote).",
+    ...details.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`),
+  ].join("\n");
+  const customerNotes = q.notes ? `\n\nCustomer notes:\n${q.notes}` : "";
+  return {
+    name: q.name,
+    company: q.company,
+    email: q.email,
+    phone: q.phone,
+    address: where.slice(0, 200),
+    city: (area || names[0] || "").slice(0, 80),
+    state: codes[0] ?? "",
+    zip: "",
+    customerType: "Other",
+    homeWidth: HOME_WIDTH[q.homeType] ?? "unknown",
+    // The dealer form does not ask when. LotStack requires a timeframe value; "Not sure yet" is its own unset choice.
+    timeframe: "Not sure yet",
+    preferredDate: "",
+    inquiryType: INQUIRY_DEALER,
+    services: [],
+    needsHome: false,
+    homeConsent: false,
+    photos: [],
+    heardFrom: "",
+    message: (header + customerNotes).slice(0, MESSAGE_MAX),
+    source: "mobilehomesetuppros.com",
+    website: "",
+  };
+}
 
 /** Map validated form answers to LotStack's request. Anything without a field of its own goes in `message`. */
 export function buildLotStackRequest(q: QuoteInput): LotStackPayload {
+  if (q.inquiryType === INQUIRY_DEALER) return buildDealerRequest(q);
   const width = HOME_WIDTH[q.homeType] ?? "unknown";
   const ids: string[] = [];
   const notes: string[] = [];
@@ -197,6 +258,7 @@ export function buildLotStackRequest(q: QuoteInput): LotStackPayload {
     photos: q.photos,
     heardFrom: q.heardFrom,
     message,
+    inquiryType: INQUIRY_HOMEOWNER,
     source: "mobilehomesetuppros.com",
     website: "",
   };

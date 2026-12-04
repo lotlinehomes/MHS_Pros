@@ -89,7 +89,7 @@ export default function Home() {
       >
         Skip to content
       </a>
-      <SiteHeader />
+      <SiteHeader home />
       <main id="main">
         {/* 1–4: hook + instant proof */}
         <Hero />
@@ -100,7 +100,6 @@ export default function Home() {
         {/* 5–6: problem, then people vouching */}
         <ProblemSolution />
         <TestimonialsFeatured />
-        <CtaBand {...ctaBands.afterTestimonials} />
 
         {/* 7–8: what we do + how */}
         <Services />
@@ -110,7 +109,6 @@ export default function Home() {
         {/* 9–11: show the work, then more proof */}
         <Gallery />
         <TestimonialsWall />
-        <CtaBand {...ctaBands.afterWall} />
 
         {/* Guarantee renders nothing until real terms exist. */}
         <Guarantee />

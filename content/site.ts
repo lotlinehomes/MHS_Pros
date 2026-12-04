@@ -118,7 +118,7 @@ export const hero = {
   headlineAccent: "Level, anchored & inspection-ready.",
   subhead:
     "One point of contact from quote to final walkthrough. We scope the job and coordinate your site — the setup itself is performed by the crews of our fulfillment partner, a licensed setup contractor.",
-  primaryCta: "Get My Setup Quote",
+  primaryCta: "Get a setup quote",
   secondaryCtaPrefix: "Call",
   image: {
     src: "/images/work/01-finished-charcoal-white-gravel-drive.webp",
@@ -129,8 +129,9 @@ export const hero = {
   trust: {
     licensedLabel: "Licensed partner installs",
     licensedSub: "By our licensed fulfillment partner", // PLACEHOLDER — legal: may need partner name + license #
-    yearsLabel: "40 yrs combined experience", // PLACEHOLDER — confirm attribution
-    yearsSub: "Industry veterans",
+    // The "40 years" line lives once, in the headline. This chip uses the dealer work already described in the FAQ.
+    dealersLabel: "Dealers & developers",
+    dealersSub: "Recurring and multi-lot projects",
     homesLabel: "1,500+ homes set", // PLACEHOLDER — confirm number and attribution
     homesSub: "Single & multi-section",
   },
@@ -160,7 +161,8 @@ export const logoBar = {
 // Stats band
 // ---------------------------------------------------------------------------
 export const stats = [
-  { value: "40+", label: "Years combined experience" },
+  // Count matches serviceArea.regions below. The "40 years" line stays in the hero headline only.
+  { value: "6", label: "States served" },
   { value: "1,500+", label: "Homes set" }, // PLACEHOLDER
 ];
 
@@ -187,7 +189,7 @@ export const problemSolution = {
 };
 
 // ---------------------------------------------------------------------------
-// Testimonials (used in wall #1, wall #2, and beside the quote form)
+// Testimonials. Shown once, in the reviews section. The quote sidebar is a fact list, not a second copy.
 // ---------------------------------------------------------------------------
 export type Testimonial = {
   quote: string;
@@ -218,16 +220,15 @@ export const testimonialsFeatured: Testimonial[] = [
     role: "Google review for Shark Management Group LLC",
   },
   {
-    quote: "Used them for transporting a tiny house on wheels. I received excellent service and they were professional and precise.",
-    name: "Kevin P.",
-    role: "Google review for Shark Management Group LLC",
-  },
-  {
     quote: "Excellent company and Excellent work ethic. Thank you!!!",
     name: "Patricia R.",
     role: "Google review for Shark Management Group LLC",
   },
 ];
+
+// Not shown. Kevin P.'s Google review is about transporting a tiny house on wheels, which is not a HUD home setup.
+// Verbatim text, kept so it is not rewritten or replaced:
+// "Used them for transporting a tiny house on wheels. I received excellent service and they were professional and precise."
 
 // No second review wall until there are real Mobile Home Setup Pros reviews to add.
 export const testimonialsWall: Testimonial[] = [];
@@ -318,12 +319,12 @@ export const serviceArea = {
   intro:
     "Headquartered in Greensboro, NC, we coordinate mobile and manufactured home setups across six states, from Virginia down to Florida and west to Tennessee. Not sure whether a site is in range? Ask.",
   regions: [
-    { name: "Virginia", detail: "" },
-    { name: "North Carolina", detail: "Headquarters" },
-    { name: "South Carolina", detail: "" },
-    { name: "Georgia", detail: "" },
-    { name: "Florida", detail: "" },
-    { name: "Tennessee", detail: "" },
+    { name: "Virginia", code: "VA", detail: "" },
+    { name: "North Carolina", code: "NC", detail: "Headquarters" },
+    { name: "South Carolina", code: "SC", detail: "" },
+    { name: "Georgia", code: "GA", detail: "" },
+    { name: "Florida", code: "FL", detail: "" },
+    { name: "Tennessee", code: "TN", detail: "" },
   ],
   map: null as ImageRef | null,
   headquarters: {
@@ -355,12 +356,11 @@ export const faq = {
 // ---------------------------------------------------------------------------
 // CTA bands that repeat down the page
 // ---------------------------------------------------------------------------
+// Three bands: after the numbers, after the process, and after the service area.
 export const ctaBands = {
-  afterStats: { heading: "Got a home on the way?", body: "Get a setup quote in one business day.", button: "Get a Quote" },
-  afterTestimonials: { heading: "Join the dealers and developers who don't worry about setup.", body: "Tell us about the home and the site.", button: "Request My Quote" },
-  afterProcess: { heading: "Ready to lock in your setup date?", body: "Schedules fill up fast in delivery season.", button: "Get a Quote" },
-  afterWall: { heading: "Want this kind of review for your project?", body: "It starts with a quick quote request.", button: "Get My Setup Quote" },
-  afterServiceArea: { heading: "In our area? Let's get you on the schedule.", body: "Quotes are free and there's no obligation.", button: "Get a Quote" },
+  afterStats: { heading: "Got a home on the way?", body: "Get a setup quote in one business day.", button: "Get a setup quote" },
+  afterProcess: { heading: "Ready to lock in your setup date?", body: "Schedules fill up fast in delivery season.", button: "Get a setup quote" },
+  afterServiceArea: { heading: "In our area? Let's get you on the schedule.", body: "Quotes are free and there's no obligation.", button: "Get a setup quote" },
 };
 
 // ---------------------------------------------------------------------------
@@ -370,6 +370,17 @@ export const quoteForm = {
   eyebrow: "Free setup quote",
   heading: "Get your setup quote.",
   intro: "About 2 minutes. The more you tell us, the faster and more accurate your quote. We reply within one business day.",
+  dealerIntro: "Name, company, and where the homes are. We reply within one business day.",
+  audience: {
+    legend: "Who is this quote for?",
+    dealer: "I'm a dealer / developer",
+    homeowner: "I'm a homeowner",
+  },
+  dealerHomeType: [
+    { value: "Single wide", label: "Single" },
+    { value: "Double wide", label: "Double" },
+    { value: "Triple wide or larger", label: "Multi" },
+  ],
   submitLabel: "Send My Quote Request",
   submittingLabel: "Sending…",
   successHeading: "We got your request — we'll reach out within one business day.",
@@ -465,6 +476,8 @@ export const quoteForm = {
 // ---------------------------------------------------------------------------
 export const footer = {
   blurb: "Quoting, onboarding, and project coordination for manufactured and mobile home setups — for dealers, developers, investors, and homeowners.",
-  // Real links only. An empty list hides the footer nav (no "#" links).
-  links: [] as { label: string; href: string }[],
+  links: [
+    { label: "Privacy", href: "/privacy" },
+    { label: "Terms", href: "/terms" },
+  ],
 };
